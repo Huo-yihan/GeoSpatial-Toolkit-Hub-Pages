@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoSpatial-Toolkit-Hub | Spatial Econometrics &amp; Remote Sensing Code Ecosystem</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .code-font {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0b253c 0%, #103c54 55%, #0f5e59 100%);
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Sticky Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg hero-gradient flex items-center justify-center text-white font-bold shadow-sm shrink-0">
+          <i data-lucide="globe-2" class="w-5 h-5"></i>
+        </div>
+        <div class="truncate">
+          <div class="font-bold text-slate-900 text-sm sm:text-base tracking-tight truncate">GeoSpatial-Toolkit-Hub</div>
+          <div id="navSubtitle" class="text-xs text-slate-500 truncate">空间计量面板 · 遥感批处理 · 生态专题多库联合门户</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="btnNavRepos" type="button" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 rounded-md hover:bg-slate-100 transition">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span data-i18n="navRepos">三大仓库</span>
+        </button>
+        <button id="btnNavExplorer" type="button" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 rounded-md hover:bg-slate-100 transition">
+          <i data-lucide="search-code" class="w-3.5 h-3.5"></i>
+          <span data-i18n="navExplorer">56 脚本检索</span>
+        </button>
+        <button id="btnNavPipelines" type="button" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 rounded-md hover:bg-slate-100 transition">
+          <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+          <span data-i18n="navPipelines">专题流程图</span>
+        </button>
+        <button id="btnOpenBuilder" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-lg transition">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+          <span data-i18n="btnAddScript">新增脚本向导</span>
+        </button>
+        <button id="btnLangToggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-lg transition">
+          <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+          <span id="langLabel">EN / 中文</span>
+        </button>
+        <a href="https://github.com/Huo-yihan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition shadow-sm">
+          <i data-lucide="github" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">@Huo-yihan</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-gradient text-white py-10 sm:py-14 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-teal-200 text-xs font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="heroKicker">OPEN-SOURCE CORE + CONDITIONAL-ACCESS RESEARCH REPLICATION HUB</span>
+        </div>
+        <h1 id="heroTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+          面向空间计量经济学与生态遥感的模块化代码库联合门户
+        </h1>
+        <p id="heroDesc" class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">
+          将“日常高频通用空间统计与遥感算子”同“课题组专题论文复现流水线”解耦为三大标准化 GitHub 仓库：前两库 37 个 100% 参数化脚本全面开源，第三库 19 个专题管线脚本支持流程图在线预览与受邀/审稿有条件访问。
+        </p>
+
+        <!-- KPI Metrics Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5">
+            <div class="text-2xl font-extrabold text-white">56</div>
+            <div id="kpiTotal" class="text-xs text-slate-300 mt-0.5">标准化 Python / GEE 脚本</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5">
+            <div class="text-2xl font-extrabold text-emerald-300">37</div>
+            <div id="kpiPublic" class="text-xs text-slate-300 mt-0.5">Public 开源即用算子 (库1+库2)</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5">
+            <div class="text-2xl font-extrabold text-sky-300">15</div>
+            <div id="kpiOpenSource" class="text-xs text-slate-300 mt-0.5">免安装 ArcGIS 纯开源/云端脚本</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5">
+            <div class="text-2xl font-extrabold text-amber-300">19 + 1</div>
+            <div id="kpiPrivate" class="text-xs text-slate-300 mt-0.5">Private 专题管线脚本 + 方法白皮书</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- Section 1: 3-Repository Federation Cards -->
+    <section id="sectionRepos">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+        <div>
+          <h2 id="secReposTitle" class="text-lg sm:text-xl font-bold text-slate-900">一、 三大代码库架构与访问权限总览</h2>
+          <p id="secReposSub" class="text-xs sm:text-sm text-slate-500 mt-0.5">点击任意仓库卡片可下方一键筛选该库全部脚本；公开库可直接跳转 GitHub 源码，私密库提供课题组与审稿人申请通道。</p>
+        </div>
+        <a href="https://github.com/Huo-yihan/Console-Policy-Capture" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-900 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span id="companionLinkTxt">联动工具库：Console-Policy-Capture (政策面板采集)</span>
+        </a>
+      </div>
+
+      <div id="repoCardsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Section 2: Interactive 56-Script Explorer -->
+    <section id="sectionExplorer" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+        <div>
+          <h2 id="secExplorerTitle" class="text-lg sm:text-xl font-bold text-slate-900">二、 全量 56 个脚本场景检索与配置速查器</h2>
+          <p id="secExplorerSub" class="text-xs sm:text-sm text-slate-500 mt-0.5">支持按科研问题、输入输出格式（如 Stata .dta / .nc / 桑基图 / Spatial DID）搜索，一键预览并复制顶部【用户参数配置区】。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnToggleNoArcgis" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-600"></i>
+            <span id="lblNoArcgis">仅看免安装 ArcGIS (15)</span>
+          </button>
+          <button id="btnResetFilters" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span id="lblReset">重置筛选</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="py-4 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-7 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="text" placeholder="搜索脚本名、科研场景或格式（例如：Stata、降水 .nc、桑基图、DID 缓冲区、GEE、光伏）..." class="w-full pl-10 pr-4 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent" />
+          </div>
+          <div class="md:col-span-5 flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button type="button" data-access="all" class="access-tab flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition">全部 (56)</button>
+            <button type="button" data-access="public" class="access-tab flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">🟢 公开开源 (37)</button>
+            <button type="button" data-access="private" class="access-tab flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">🔒 私密受限 (19)</button>
+          </div>
+        </div>
+
+        <!-- Repo Filter Pills -->
+        <div id="repoFilterPills" class="flex flex-wrap items-center gap-2"></div>
+        <!-- Submodule Filter Pills -->
+        <div id="moduleFilterPills" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+      </div>
+
+      <!-- Result Counter -->
+      <div class="flex items-center justify-between text-xs text-slate-500 pb-3">
+        <span id="resultCountText">当前显示 56 / 56 个脚本</span>
+        <span id="zeroGisHint" class="hidden sm:inline text-teal-700 font-medium">💡 零 ArcGIS 界面友好：所有脚本只需改顶部参数区即可命令行运行</span>
+      </div>
+
+      <!-- Script Cards Grid -->
+      <div id="scriptsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden py-12 text-center">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-slate-100 text-slate-400 mb-3">
+          <i data-lucide="file-question" class="w-6 h-6"></i>
+        </div>
+        <div id="emptyTitle" class="text-sm font-semibold text-slate-700">没有找到匹配的脚本</div>
+        <p id="emptySub" class="text-xs text-slate-500 mt-1">请尝试清空关键词或点击右上角“重置筛选”。</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Thematic Pipelines Architecture Showcase (Safe Public Blueprint of Private Repo 3) -->
+    <section id="sectionPipelines" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full mb-1.5">
+            <i data-lucide="lock" class="w-3 h-3"></i>
+            <span id="pipeBadgeTxt">Repo 3 私密专题库 · 公开方法论架构展示（不泄露未刊发源码）</span>
+          </div>
+          <h2 id="secPipeTitle" class="text-lg sm:text-xl font-bold text-slate-900">三、 四大科研专题数据处理管线图鉴</h2>
+        </div>
+        <button id="btnRequestRepo3Top" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-xl transition self-start sm:self-auto">
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+          <span id="btnReqRepo3Lbl">申请专题库访问权限</span>
+        </button>
+      </div>
+
+      <!-- Pipeline Tabs -->
+      <div id="pipelineTabs" class="flex flex-wrap gap-2 py-4"></div>
+
+      <!-- Active Pipeline Flow Content -->
+      <div id="pipelineDetailBox" class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="text-white font-semibold">GeoSpatial-Toolkit-Hub</span> · Maintained by
+        <a href="https://github.com/Huo-yihan" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:underline font-medium">Yihan Huo (@Huo-yihan)</a>
+        · Lanzhou University
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://github.com/Huo-yihan/ArcPy-GeoSpatial-Core" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Repo 1: Core (Public)</a>
+        <a href="https://github.com/Huo-yihan/GeoSpatial-LUCC-Cloud-Viz" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Repo 2: LUCC &amp; GEE (Public)</a>
+        <button id="btnFooterPrivate" type="button" class="text-amber-400 hover:text-amber-300 transition">Repo 3: Thematic (Private 🔒)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal 1: Script Configuration & Usage Preview -->
+  <div id="scriptModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3 bg-slate-50">
+        <div class="min-w-0">
+          <div id="modalBadges" class="flex flex-wrap items-center gap-1.5 mb-1"></div>
+          <h3 id="modalFileName" class="code-font text-base sm:text-lg font-bold text-slate-900 break-all"></h3>
+          <p id="modalTitle" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+        </div>
+        <button id="btnCloseScriptModal" type="button" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-sm">
+        <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-3.5">
+          <div id="lblModalScenario" class="text-xs font-bold text-teal-900 uppercase tracking-wide mb-1">真实科研应用案例</div>
+          <p id="modalScenario" class="text-slate-700 text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div id="lblModalEnv" class="font-bold text-slate-700 mb-1">运行环境要求</div>
+            <div id="modalEnv" class="text-slate-600"></div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div id="lblModalOut" class="font-bold text-slate-700 mb-1">标准输出格式</div>
+            <div id="modalOut" class="text-slate-600 code-font"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span id="lblModalConfig" class="text-xs font-bold text-slate-700">顶部【用户参数配置区】示例（直接修改即可运行）</span>
+            <button id="btnCopyConfig" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-md transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span id="lblCopyBtn">复制配置片段</span>
+            </button>
+          </div>
+          <pre id="modalConfigCode" class="code-font text-xs bg-slate-900 text-slate-100 p-3.5 rounded-xl overflow-x-auto leading-relaxed"></pre>
+        </div>
+
+        <div>
+          <div id="lblModalCmd" class="text-xs font-bold text-slate-700 mb-1">终端一键运行命令</div>
+          <pre id="modalRunCmd" class="code-font text-xs bg-slate-100 text-slate-800 border border-slate-200 p-2.5 rounded-lg overflow-x-auto"></pre>
+        </div>
+      </div>
+
+      <div id="modalFooterActions" class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Private Repository Conditional Access Request Modal -->
+  <div id="accessModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-amber-200 max-w-lg w-full overflow-hidden">
+      <div class="px-5 py-4 bg-amber-50 border-b border-amber-200 flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="accModalTitle" class="text-base font-bold text-slate-900">受限访问仓库：Eco-Econ-Thematic-Pipelines</h3>
+            <p id="accModalSub" class="text-xs text-amber-900">课题组在研/审稿期私有代码保护与有条件共享通道</p>
+          </div>
+        </div>
+        <button id="btnCloseAccessModal" type="button" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-amber-100 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-700">
+        <p id="accModalDesc" class="leading-relaxed">
+          该脚本归属于第三个私有专题库（<code>Huo-yihan/Eco-Econ-Thematic-Pipelines</code>），涉及课题组在投或尚未正式刊发的实证论文核心数据处理管线。为保护原创科研工作流，仓库当前设为 <strong>GitHub Private（私密状态）</strong>，通过以下三种方式提供有条件访问：
+        </p>
+
+        <div class="space-y-2 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div id="accRule1Title" class="font-bold text-slate-900 mb-0.5">1. 课题组同门与合作学者（GitHub Collaborator 授权）</div>
+            <div id="accRule1Body" class="text-slate-600">请将您的 GitHub 用户名发送至作者学术邮箱，添加为 Collaborator 后即可直接通过下方已授权入口访问克隆。</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div id="accRule2Title" class="font-bold text-slate-900 mb-0.5">2. 期刊审稿人与复现核查（Replication Package）</div>
+            <div id="accRule2Body" class="text-slate-600">审稿期间可通过论文附带的匿名代码链接核查；论文正式见刊后，对应专题子模块将第一时间解除限制转为 Public 开源。</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span id="accTplLabel" class="text-xs font-bold text-slate-700">学术合作/访问申请邮件模板（联系邮箱：huoyh2025@lzu.edu.cn）</span>
+            <button id="btnCopyAccessEmail" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-amber-900 bg-amber-100 hover:bg-amber-200 rounded-md transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span id="lblCopyEmailTpl">一键复制申请模板</span>
+            </button>
+          </div>
+          <pre id="accessEmailTemplate" class="code-font text-xs bg-slate-900 text-slate-100 p-3 rounded-xl whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <a id="authorizedGithubLink" href="https://github.com/Huo-yihan/Eco-Econ-Thematic-Pipelines" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 underline">
+          <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+          <span id="lblAuthorizedJump">已是受邀协作者？登录 GitHub 直接进入私有库</span>
+        </a>
+        <button id="btnDoneAccessModal" type="button" class="px-4 py-1.5 text-xs font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Author Zero-Code "Add New Script / Project" JSON Entry Generator -->
+  <div id="builderModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-teal-900 text-white flex items-start justify-between gap-3">
+        <div>
+          <h3 id="bldTitle" class="text-base font-bold">作者扩容向导：零前端代码新增 Python 脚本或新课题卡片</h3>
+          <p id="bldSub" class="text-xs text-teal-200 mt-0.5">填写新脚本信息，自动生成标准配置片段；既可即时加入当前页面预览，也可粘贴进 index.html 的 HUB_SCRIPTS 数组永久生效！</p>
+        </div>
+        <button id="btnCloseBuilderModal" type="button" class="p-1.5 text-teal-200 hover:text-white rounded-lg hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-3.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">归属仓库 (Repository)</label>
+            <select id="bldRepo" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+              <option value="core">Repo 1: ArcPy-GeoSpatial-Core (公开)</option>
+              <option value="lucc">Repo 2: GeoSpatial-LUCC-Cloud-Viz (公开)</option>
+              <option value="thematic">Repo 3: Eco-Econ-Thematic-Pipelines (私密)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">子目录名 (Folder)</label>
+            <input id="bldFolder" type="text" value="01_general_spatial_stats" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 code-font" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">脚本文件名 (Filename)</label>
+            <input id="bldFile" type="text" value="my_new_spatial_tool.py" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 code-font" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">中文一句话功能标题</label>
+            <input id="bldZhTitle" type="text" value="自定义空间面板提取与回归预处理工具" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">English One-Line Summary</label>
+            <input id="bldEnTitle" type="text" value="Custom spatial panel extraction & econometric preprocessor" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">科研应用案例说明 (中文)</label>
+            <input id="bldZhCase" type="text" value="输入多期栅格与区县边界，输出可直接用于 Stata 回归的长面板 CSV。" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">输出格式 &amp; 是否免 ArcGIS</label>
+            <div class="flex items-center gap-2">
+              <input id="bldOut" type="text" value=".csv + .dbf" class="flex-1 border border-slate-300 rounded-lg px-2.5 py-1.5 code-font" />
+              <label class="inline-flex items-center gap-1 text-slate-700 font-medium shrink-0">
+                <input id="bldNoArc" type="checkbox" class="rounded text-teal-600" />
+                <span>免ArcGIS</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-bold text-slate-700">自动生成的配置条目（复制粘贴到 index.html 的 HUB_SCRIPTS 数组末尾即可永久保存）：</span>
+            <button id="btnCopyBuilderJson" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-md transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>复制 JSON 条目</span>
+            </button>
+          </div>
+          <pre id="bldJsonPreview" class="code-font text-xs bg-slate-900 text-emerald-300 p-3 rounded-xl overflow-x-auto leading-relaxed"></pre>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <button id="btnLivePreviewAdd" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          <span>立即添加到当前门户预览效果</span>
+        </button>
+        <button id="btnDoneBuilder" type="button" class="px-4 py-1.5 text-xs font-semibold text-slate-700 bg-slate-200 hover:bg-slate-300 rounded-lg transition">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">已复制到剪贴板</span>
+  </div>
+
+  <script>
+    // ============================================================================
+    // 1. DECLARATIVE REPOSITORY & 56-SCRIPT CATALOG (Edit here to add new scripts!)
+    // ============================================================================
+    const GITHUB_USER = "Huo-yihan";
+
+    const REPOS_CONFIG = {
+      core: {
+        id: "core",
+        name: "ArcPy-GeoSpatial-Core",
+        visibility: "public",
+        url: `https://github.com/${GITHUB_USER}/ArcPy-GeoSpatial-Core`,
+        accent: "teal",
+        zhBadge: "🟢 Public 公开核心库",
+        enBadge: "🟢 Public Core Repo",
+        zhTitle: "日常高频通用空间面板与距离算子库",
+        enTitle: "Everyday Spatial Panel, Remote Sensing & Causal Distance Core",
+        zhDesc: "收录模块 01–03 共 26 个 100% 参数化通用脚本：分区统计、多波段提取、等积面积制表、LandScan 双引擎转 Stata .dta、NC/HDF 批处理、活动积温 GDD、空间 DID 三态缓冲区与空间滞后项 W·Y。",
+        enDesc: "26 parameterized everyday operators across Modules 01–03: batch zonal panels, equal-area class tabulation, dual-engine Stata .dta extraction, NetCDF/HDF/GDD processing, Spatial DID 3-mode buffers, and IDW spatial lags."
+      },
+      lucc: {
+        id: "lucc",
+        name: "GeoSpatial-LUCC-Cloud-Viz",
+        visibility: "public",
+        url: `https://github.com/${GITHUB_USER}/GeoSpatial-LUCC-Cloud-Viz`,
+        accent: "sky",
+        zhBadge: "🟢 Public 公开扩展库 (10/11 免ArcGIS)",
+        enBadge: "🟢 Public Viz & GEE Repo (10/11 No-ArcGIS)",
+        zhTitle: "土地利用分块转移矩阵、期刊绘图与 GEE 云端导出",
+        enTitle: "Tiled LUCC Matrices, 600 DPI Journal Plots & Zero-Click GEE",
+        zhDesc: "收录 11 个通用脚本（10 个纯开源免安装 ArcGIS）：2048×2048 防溢分块转移矩阵、像元变化频次热点、内置 CLCD/CNLUCC/GLC 字典的 600 DPI 热力图、Plotly 桑基/冲积图、位序规模图及 GEE 免点击导出。",
+        enDesc: "11 universal scripts (10 pure open-source): memory-safe 30m tiled transition matrices, pixel change frequency, 600 DPI CLCD/CNLUCC/GLC heatmaps, interactive Sankey/Alluvial plots, Rank-Size OLS, and zero-click GEE exporters."
+      },
+      thematic: {
+        id: "thematic",
+        name: "Eco-Econ-Thematic-Pipelines",
+        visibility: "private",
+        url: `https://github.com/${GITHUB_USER}/Eco-Econ-Thematic-Pipelines`,
+        accent: "amber",
+        zhBadge: "🔒 Private 私密专题库 · 申请访问",
+        enBadge: "🔒 Private Replication Repo · Request Access",
+        zhTitle: "环境经济与荒漠化治理四大论文专题全链路管线",
+        enTitle: "Four Thematic Geo-Econometric Research Pipelines",
+        zhDesc: "收录课题组 4 套论文级空间计量生产线（19 个串联脚本 + 双底图提纯方法白皮书）：多源沙漠光伏追踪与板下 6 类沙地核算、双底图纯沙提纯与退沙双汇、400mm 等降水线摆动夹心面与椭球重心、中亚 1990 断点回归。",
+        enDesc: "4 multi-stage empirical replication pipelines (19 scripts + Dual-Basemap whitepaper): Desert PV sand-control tracking, Dual-Basemap sand purification, 400mm isohyet fluctuation & Vincenty gravity shifts, and Central Asia 1990 breakpoints."
+      }
+    };
+
+    const MODULES_META = {
+      "01_general_spatial_stats": { repo: "core", zh: "01 空间统计与面板提取 (8)", en: "01 Spatial Stats & Panels (8)" },
+      "02_raster_remote_sensing": { repo: "core", zh: "02 遥感与气象栅格预处理 (11)", en: "02 Raster & Meteo Preprocessing (11)" },
+      "03_distance_buffer_network": { repo: "core", zh: "03 距离、DID缓冲与空间滞后 (7)", en: "03 Distance, DID Buffers & Lags (7)" },
+      "01_lucc_transition_and_plotting": { repo: "lucc", zh: "LUCC-01 转移矩阵与期刊绘图 (6)", en: "LUCC-01 Matrices & Journal Plots (6)" },
+      "02_gee_cloud_exporters": { repo: "lucc", zh: "LUCC-02 GEE 云端批量导出 (4)", en: "LUCC-02 GEE Cloud Exporters (4)" },
+      "03_archive_batch_utilities": { repo: "lucc", zh: "LUCC-03 多源压缩包扁平化 (1)", en: "LUCC-03 Archive Flattening (1)" },
+      "01_desert_pv_tracking_panel": { repo: "thematic", zh: "专题01 沙漠光伏追踪与治沙 (8)", en: "Pipe-01 Desert PV Sand-Control (8)" },
+      "02_dual_basemap_desert_purification": { repo: "thematic", zh: "专题02 双底图纯沙提纯引擎 (5)", en: "Pipe-02 Dual-Basemap Purification (5)" },
+      "03_isohyet_fluctuation_gravity_shift": { repo: "thematic", zh: "专题03 等降水线夹心面与重心 (4)", en: "Pipe-03 Isohyet & Vincenty Shift (4)" },
+      "04_central_asia_lucc_ndvi_breakpoint": { repo: "thematic", zh: "专题04 中亚政区×地类断点回归 (2)", en: "Pipe-04 Central Asia Breakpoint (2)" }
+    };
+
+    const HUB_SCRIPTS = [
+      // ==================== REPO 1: ArcPy-GeoSpatial-Core (26 scripts) ====================
+      { id: "c01", repo: "core", folder: "01_general_spatial_stats", file: "zonal_stats_batch_long_panel.py", noArc: false, out: ".csv + .dbf",
+        zh: "单波段时序栅格批量分区统计(面)/点值提取主模板", en: "Master single-band batch zonal stats (polygons) & point extractor",
+        zhCase: "一次性提取 2000–2023 全国 2800 个区县或 800 个气象站的年降水量/PM2.5 长面板，支持 1/10 超采样防小区县漏值与防爆 C 盘切换。",
+        enCase: "Extract 2000–2023 annual rainfall or PM2.5 across 2,800 counties or 800 weather stations into a single Stata-ready long panel with 1/10x oversampling.",
+        cfg: `IN_TIF_FOLDER    = r"./data/input/annual_rasters"\nOUT_DBF_FOLDER   = r"./data/output/zonal_tables"\nZONE_TASKS       = [(r"./data/input/county.shp", "PAC", "county_long.dbf")]\nSTATS_TYPE       = "MEAN"   # MEAN / SUM / MAXIMUM / MINIMUM / STD\nOVERSAMPLE_RATIO = 10.0` },
+      { id: "c02", repo: "core", folder: "01_general_spatial_stats", file: "multiband_zonal_stats_long_panel.py", noArc: false, out: ".csv + .dbf",
+        zh: "多波段堆栈 TIF 免拆分逐波段内存分区统计", en: "In-memory multiband GeoTIFF zonal panel extractor without splitting",
+        zhCase: "针对 ERA5 或 GEE 导出的单文件 43 波段（1980–2022）极端气候指数 TIF，免物理拆图直接在内存中提取各地区长面板。",
+        enCase: "Directly extract 43 annual bands from a single ERA5/GEE multiband stack into a regional long panel in memory without splitting files.",
+        cfg: `IN_MULTIBAND_TIF   = r"./data/input/multiband_1980_2022.tif"\nVARIABLE_NAME      = "TXx"\nSTART_YEAR         = 1980\nYEAR_STEP          = 1\nSTATS_TYPE         = "MEAN"` },
+      { id: "c03", repo: "core", folder: "01_general_spatial_stats", file: "zonal_stats_with_resampling.py", noArc: false, out: ".csv + .dbf",
+        zh: "粗分辨率栅格循环内动态加密重采样后分区统计", en: "Dynamic fine-grid resampling inside loop before zonal statistics",
+        zhCase: "将 0.25° (~25km) 粗网格再分析气象数据在循环内动态双线性插值至 0.01° 后匹配 5km 渔网或乡镇边界，统计完即删临时图。",
+        enCase: "Dynamically resample 0.25-deg coarse climate rasters to 0.01-deg (BILINEAR/NEAREST) before matching 5km grids or townships.",
+        cfg: `IN_TIF_FOLDER    = r"./data/input/coarse_rasters"\nIN_ZONE_DATA     = r"./data/input/fishnet05km.shp"\nTARGET_CELL_SIZE = 0.01\nRESAMPLE_METHOD  = "BILINEAR"` },
+      { id: "c04", repo: "core", folder: "01_general_spatial_stats", file: "tabulate_class_area_long_panel.py", noArc: false, out: ".csv + .dbf (m² & km²)",
+        zh: "分类栅格自动等积投影检测转换与地类面积长面板", en: "Auto equal-area projection & categorical land-cover area long panel",
+        zhCase: "基于 CLCD/CNLUCC 30m 土地利用图精确核算各县每年耕地、林地、建设用地平方公里数（经纬度输入自动转 Albers 102025 防面积失真）。",
+        enCase: "Tabulate exact km² per land-cover class per county-year, auto-projecting geographic coordinates to Albers Equal-Area (WKID:102025).",
+        cfg: `IN_TIF_FOLDER       = r"./data/input/classified_rasters"\nIN_ZONE_DATA        = r"./data/input/county.shp"\nZONE_FIELD          = "PAC"\nDEFAULT_TARGET_WKID = 102025` },
+      { id: "c05", repo: "core", folder: "01_general_spatial_stats", file: "landscan_fishnet_panel_extractor.py", noArc: true, out: "Stata .dta + .csv + .shp",
+        zh: "双引擎（无ArcGIS可用）全球人口/GDP/夜光提取直出 Stata .dta", en: "Dual-engine (ArcPy / Rasterio) global raster extractor to Stata .dta",
+        zhCase: "将 25 年 LandScan 人口、网格 GDP 或夜间灯光栅格极速提取至 0.1° 渔网，核算总和、均值与 WGS84 椭球真实密度并直出原生 Stata .dta。",
+        enCase: "Fast-extract multi-year LandScan population, GDP, or nightlights to fishnets via ArcPy or pure-Python Rasterio directly into labeled Stata .dta panels.",
+        cfg: `DEFAULT_TIF_INPUT   = r"./data/input/rasters"\nFILE_GLOB_PATTERN   = "landscan-global-*.tif"  # or "GDP_*.tif"\nDEFAULT_FISHNET_SHP = r"./data/input/fishnet01.shp"\nVAR_SHORT_PREFIX    = "pop"` },
+      { id: "c06", repo: "core", folder: "01_general_spatial_stats", file: "grid_polygon_dummy_and_area_matrix.py", noArc: false, out: ".csv (Dummy / Area km²)",
+        zh: "网格与政区/流域 0-1 虚拟变量矩阵及等积交集面积矩阵", en: "Grid-polygon 0/1 dummy matrix & equal-area intersection km² matrix",
+        zhCase: "为空间网格回归自动生成“所属省份固定效应 0/1 Dummy 矩阵”或跨流域精确交集面积权重矩阵（边缘未交网格自动补 0）。",
+        enCase: "Generate province fixed-effect 0/1 dummy tables or equal-area watershed intersection km² matrices for fishnet econometrics.",
+        cfg: `RUN_MODE           = "BOTH"   # "DUMMY" | "AREA" | "BOTH"\nGRID_SHP           = r"./data/input/boundaries/fishnet.shp"\nPOLYGON_SHP        = r"./data/input/boundaries/province.shp"\nGRID_ID_FIELD      = "number"\nPOLYGON_CODE_FIELD = "PAC"` },
+      { id: "c07", repo: "core", folder: "01_general_spatial_stats", file: "auto_create_fishnet_utm_wgs84.py", noArc: false, out: ".shp (Polygon Grid)",
+        zh: "米制自动推算最佳 UTM 分带 / 度制自动 WGS84 标准渔网生成器", en: "Auto-UTM (metric) & WGS84 (degree) standard fishnet grid generator",
+        zhCase: "给定任意研究区边界，无需查分带号一键生成严格等边长的 5km×5km 正方形计量网格或 0.1°×0.1° 经纬度网格。",
+        enCase: "Automatically infer optimal local UTM zone for metric grids (e.g., 5000m) or WGS84 for degree grids (0.1 deg) with optional boundary clipping.",
+        cfg: `TEMPLATE_SHP       = r"./data/input/study_area_boundary.shp"\nOUTPUT_FISHNET_SHP = r"./data/output/fishnet_5km.shp"\nGRID_SIZE          = 5000\nGRID_UNIT          = "m"      # "m" or "degree"\nCLIP_TO_BOUNDARY   = True` },
+      { id: "c08", repo: "core", folder: "01_general_spatial_stats", file: "raster_threshold_area_ratio_stats.py", noArc: false, out: ".csv",
+        zh: "掩膜区内连续栅格阈值达标面积（球面余弦校正）与占比统计", en: "Spherical-corrected threshold area (km²) & percentage calculator",
+        zhCase: "统计干旱区每年降水量 >=400mm 半湿润面积占比，或夏季最高温 >35°C 高温暴露国土面积百分比。",
+        enCase: "Compute annual area (km²) and share (%) of pixels meeting >=, >, <=, or < thresholds with automatic planar or spherical cosine area math.",
+        cfg: `TIF_FOLDER   = r"./data/input/climate_rasters"\nMASK_SHP_PATH= r"./data/input/study_area_mask.shp"\nTHRESHOLD    = 400.0\nCOMPARE_OP   = ">="   # ">=", ">", "<=", "<"` },
+
+      // Module 02 (11 scripts)
+      { id: "c09", repo: "core", folder: "02_raster_remote_sensing", file: "nc_monthly_to_annual_xarray.py", noArc: true, out: ".tif (GeoTIFF)",
+        zh: "免 ArcGIS！纯开源 xarray+rasterio 气象 NC 聚合缩放转年度 TIF", en: "Pure-Python (xarray + rasterio) NetCDF temporal aggregator to GeoTIFF",
+        zhCase: "在无 ArcGIS 电脑或 Linux 服务器上，将逐月降水 .nc 累加乘以 0.1 转年度 mm 栅格，或将开尔文气温求均值减 273.15 转摄氏度 TIF。",
+        enCase: "Aggregate monthly/daily NetCDF variables (sum/mean/max/min) with scale & offset (e.g., Kelvin to Celsius) and auto latitude orientation fix.",
+        cfg: `INPUT_FOLDER  = r"./data/input/nc_monthly"\nOUTPUT_FOLDER = r"./data/output/annual_tif"\nVAR_NAME      = "pre"\nAGG_METHOD    = "sum"    # sum / mean / max / min / std\nSCALE_FACTOR  = 0.1\nADD_OFFSET    = 0.0` },
+      { id: "c10", repo: "core", folder: "02_raster_remote_sensing", file: "nc_monthly_to_annual_arcpy.py", noArc: false, out: ".tif + QA Log",
+        zh: "ArcPy 原生多维图层遍历 NC 时间步长聚合缩放转年度 TIF", en: "ArcPy multidimensional NetCDF temporal aggregator with QA logging",
+        zhCase: "在 ArcGIS Pro 环境下解析含复杂元数据的气象/辐射 .nc 文件，按时间维聚合换算并自动打印极值与均值质检日志。",
+        enCase: "Iterate NetCDF time steps via ArcPy MakeNetCDFRasterLayer, aggregate with CellStatistics, and print min/max/mean verification logs.",
+        cfg: `INPUT_FOLDER  = r"./data/input/nc_monthly"\nNC_VARIABLE   = "pre"\nAGG_METHOD    = "SUM"\nSCALE_FACTOR  = 0.1\nADD_OFFSET    = 0.0` },
+      { id: "c11", repo: "core", folder: "02_raster_remote_sensing", file: "nc_subset_clean_nodata_gdal.py", noArc: true, out: "Monthly .tif",
+        zh: "免 ArcGIS！超长时序单文件 NC 按年份区间切片屏蔽无效值转逐月 TIF", en: "Pure-Python (netCDF4 + GDAL) multi-decade single-NC year slicer",
+        zhCase: "从囊括 1951–2024 的几十 GB 单文件 CMFD/CRU .nc 中仅截取 2014–2022 年并屏蔽 _FillValue 导出干净逐月 GeoTIFF。",
+        enCase: "Slice target year ranges out of massive multi-decade NetCDF files, mask _FillValue to NoData, and export monthly LZW GeoTIFFs via GDAL.",
+        cfg: `NC_FILE    = r"./data/input/CMFD_195101_202412.nc"\nOUT_DIR    = r"./data/output/monthly_clean_tifs"\nVAR_NAME   = "bcpr"\nSTART_YEAR = 2014\nEND_YEAR   = 2022` },
+      { id: "c12", repo: "core", folder: "02_raster_remote_sensing", file: "hdf_subdataset_to_tif_batch.py", noArc: false, out: ".tif",
+        zh: "MODIS/VIIRS .hdf 子数据集防空格报错批量转 TIF（支持断点续传）", en: "Space-safe MODIS/VIIRS .hdf subdataset batch extractor with resume",
+        zhCase: "利用 catalogPath + 内存图层句柄彻底绕开 HDF 波段名含空格导致的路径报错，支持上万景遥感影像断电续跑。",
+        enCase: "Bypass space-in-path CopyRaster crashes on MODIS HDF4/HDF5 granules via catalogPath handles with checkpoint resume.",
+        cfg: `INPUT_FOLDER       = r"./data/input/modis_hdf"\nOUTPUT_FOLDER      = r"./data/output/extracted_tif"\nSUBDATASET_INDEX   = 0\nSUBDATASET_KEYWORD = "EVI"   # or None\nSKIP_EXISTING      = True` },
+      { id: "c13", repo: "core", folder: "02_raster_remote_sensing", file: "multiband_split_by_name_or_year.py", noArc: false, out: "Single-band .tif",
+        zh: "多波段堆栈 TIF 按“起始年+步长”或内部真实波段名拆分为单波段", en: "Multiband GeoTIFF splitter by year step or internal band names",
+        zhCase: "将 23 波段土地利用堆栈拆成 LUCC_2000~2022.tif，或递归将多作物面积堆栈按内部真实波段名自动分文件夹导出。",
+        enCase: "Split multiband stacks sequentially by start_year + step ('BY_YEAR') or recursively categorize by internal band names ('BY_BANDNAME').",
+        cfg: `SPLIT_MODE    = "BY_YEAR"   # "BY_YEAR" | "BY_BANDNAME"\nINPUT_RASTER  = r"./data/input/multiband_stack.tif"\nOUTPUT_FOLDER = r"./data/output/split_tifs"\nSTART_YEAR    = 2000\nYEAR_STEP     = 1` },
+      { id: "c14", repo: "core", folder: "02_raster_remote_sensing", file: "multiband_tiles_merge_by_bandname.py", noArc: false, out: "Merged .tif",
+        zh: "GEE 大区域分块导出的多个多波段堆栈按同名波段无缝拼接", en: "Seamless band-matched merger for GEE tiled multiband exports",
+        zhCase: "解决 GEE 导出全国高分辨率多波段影像超限被自动切成 Tile 1、Tile 2 后，逐月/逐年同名波段忽略 NaN 无缝拼合痛点。",
+        enCase: "Pair identical internal band names across multiple GEE-split multiband tiles and merge seamlessly ignoring NaN borders.",
+        cfg: `INPUT_TILES_DIR   = r"./data/input/gee_tiles"\nTILE_GLOB_PATTERN = "*.tif"\nOUTPUT_FOLDER     = r"./data/output/merged_bands"\nOVERLAP_STAT_TYPE = "MEAN"` },
+      { id: "c15", repo: "core", folder: "02_raster_remote_sensing", file: "batch_mosaic_rasters_hierarchy.py", noArc: false, out: "Mosaicked .tif",
+        zh: "单层或“年份/类型”双层目录分幅瓦片动态位深探测批量镶嵌", en: "Dynamic bit-depth batch mosaicker for 1-level & 2-level tile folders",
+        zhCase: "批量拼接各年份文件夹下的几十张分幅遥感瓦片，自动识别 32 位浮点或 16 位整型原图位深，绝不截断浮点精度。",
+        enCase: "Batch mosaic tiled GeoTIFFs in single or Year/Type folders while dynamically preserving native float32/uint16 bit depth and CRS.",
+        cfg: `DIRECTORY_MODE   = "SINGLE_LEVEL"  # "SINGLE_LEVEL" | "TWO_LEVEL"\nINPUT_ROOT       = r"./data/input/tiled_rasters"\nOUTPUT_ROOT      = r"./data/output/mosaicked_tifs"\nSET_NODATA_VALUE = None            # e.g. 0` },
+      { id: "c16", repo: "core", folder: "02_raster_remote_sensing", file: "ndvi_gimms_clean_and_composite.py", noArc: false, out: "Annual/GS/CV .tif",
+        zh: "植被指数去噪 MVC 月合成及通用月度栅格转年均/生长季/CV 合成器", en: "Sub-monthly MVC cleaner & universal monthly-to-annual/GS/CV compositor",
+        zhCase: "将半月 NDVI 去云转月度 MVC，或将任意逐月栅格一键批量合成为年均值、年最大值、4–10月生长季均值及年内变异系数 CV。",
+        enCase: "Clean bi-monthly GIMMS/MODIS rasters via MVC, or composite any monthly .tif series into Annual Mean, Max, Growing-Season Mean, Std, and CV.",
+        cfg: `RUN_STAGE             = "STAGE_2_COMPOSITE"\nMONTHLY_INPUT_FOLDER  = r"./data/input/monthly_tifs"\nANNUAL_OUTPUT_BASE    = r"./data/output/annual_composites"\nGROWING_SEASON_MONTHS = [4, 5, 6, 7, 8, 9, 10]` },
+      { id: "c17", repo: "core", folder: "02_raster_remote_sensing", file: "gdd_active_accumulated_temp_calculator.py", noArc: false, out: "6 Phenology .tif",
+        zh: "逐日气温 NC 5日滑动环形缓冲解算活动积温 GDD 与物候初终日", en: "C-drive-safe 5-day rolling Active Accumulated Temp (GDD) & DOY engine",
+        zhCase: "农业与气候经济学核心指标：单次流式 IO 同步解算 >=10°C 活动积温总和、初日 DOY、终日、持续天数与最长连续活跃天数（防爆 C 盘）。",
+        enCase: "Stream daily temperature .nc files via a ring buffer to compute >=10°C GDD sum, onset/end DOY, span days, and max consecutive active days.",
+        cfg: `MAIN_NC_FOLDER = r"./data/input/daily_temp_nc"\nOUT_FOLDER     = r"./data/output/GDD_Results"\nSCRATCH_FOLDER = r"./data/scratch/ArcGIS_Scratch"\nTHRESH_TEMP    = 10.0\nSMOOTH_WINDOW  = 5` },
+      { id: "c18", repo: "core", folder: "02_raster_remote_sensing", file: "raster_nodata_conditional_mask_clean.py", noArc: false, out: "Cleaned .tif",
+        zh: "标准栅格清洗三件套：异常值剔除紧致裁边 / 二值化 / 像素严格配准", en: "3-in-1 raster cleaner: NoData trim & scale, binarization & pixel alignment",
+        zhCase: "剔除 -32768 背景并缩放紧致裁边（模式A）、按阈值生成 0/1 掩膜（模式B），或将多源栅格按基准底图像素级 100% 捕捉对齐（模式C）。",
+        enCase: "Trim NoData margins & scale values (Mode A), binarize rasters (Mode B), or enforce exact snap/CRS/cellsize alignment to a reference mask (Mode C).",
+        cfg: `CLEAN_MODE         = "C_STRICT_ALIGN"  # A_TRIM_AND_SCALE | B_BINARY_RECLASS | C_STRICT_ALIGN\nIN_FOLDER          = r"./data/input/raw_rasters"\nOUT_FOLDER         = r"./data/output/aligned_rasters"\nREFERENCE_MASK_TIF = r"./data/input/reference_mask.tif"` },
+      { id: "c19", repo: "core", folder: "02_raster_remote_sensing", file: "point_fields_batch_idw_interpolation.py", noArc: false, out: "IDW .tif",
+        zh: "站点多指标批量反距离权重插值 IDW（自动屏蔽经纬度与 ID 列）", en: "Multi-column station batch IDW interpolator with ID/coord protection",
+        zhCase: "遍历气象/环境监测站 Shapefile 中多个年份指标字段批量生成掩膜裁剪后的全国 IDW 插值栅格，内置黑名单防误插值 X/Y/年份列。",
+        enCase: "Batch-interpolate multiple numeric observation columns from station points into masked GeoTIFFs while auto-skipping Lon/Lat/Year/ID fields.",
+        cfg: `POINT_SHP         = r"./data/input/station_observations.shp"\nBOUNDARY_SHP      = r"./data/input/study_area_boundary.shp"\nOUT_RASTER_FOLDER = r"./data/output/idw_rasters"\nCELL_SIZE         = 0.01\nCLIP_BY_POLYGON   = True` },
+
+      // Module 03 (7 scripts)
+      { id: "c20", repo: "core", folder: "03_distance_buffer_network", file: "point_to_target_raster_tiered_distance.py", noArc: false, out: ".csv + .dbf",
+        zh: "海量点到任意目标地类像元的 0km 预检 + 阶梯半径高速混合测距", en: "0km pre-check + tiered-radius hybrid distance to target pixel classes",
+        zhCase: "求解 10 万个企业/农户点每年距离最近耕地([1])、水体([5])或林灌([2,3])像元的公里数，比传统全图欧氏测距快数十倍。",
+        enCase: "Compute annual shortest distance (km) from 100k+ points to any land-cover class value list via spatial sorting, 0km pre-check, and tiered radii.",
+        cfg: `POINTS_INPUT         = r"./data/input/sample_points.shp"\nRASTER_FOLDER        = r"./data/input/annual_landcover"\nRASTER_NAME_TEMPLATE = "CLCD_v01_{year}_albert.tif"\nTARGET_PIXEL_VALUES  = [1]   # e.g. [1] cropland, [5] water, [2,3] forest+shrub` },
+      { id: "c21", repo: "core", folder: "03_distance_buffer_network", file: "point_to_polygon_border_geodesic_dist.py", noArc: false, out: ".shp (with dist)",
+        zh: "空间断点回归（Spatial RDD）：点到省界/政策边界线最短测地线距离", en: "Spatial RDD geodesic distance from points to polygon border outlines",
+        zhCase: "先在内存将省/政策区多边形转为外边界线（彻底避免落在省内的点距离恒为 0），再按椭球测地线算出精确边界公里数。",
+        enCase: "Convert polygons to outline polylines in memory (preventing interior 0 distances) and compute exact WGS84 geodesic distance to borders.",
+        cfg: `POINT_SHP        = r"./data/input/sample_points.shp"\nPOLYGON_SHP      = r"./data/input/province_boundary.shp"\nOUTPUT_POINT_SHP = r"./data/output/points_with_border_dist.shp"\nDIST_FIELD_NAME  = "border_km"` },
+      { id: "c22", repo: "core", folder: "03_distance_buffer_network", file: "kth_nearest_neighbor_dist_table.py", noArc: false, out: ".shp (Dist_1..K)",
+        zh: "目标要素到基准设施的前 K 近邻（最近、次近…）距离与 ID 映射", en: "1st, 2nd, ..., K-th nearest facility geodesic/planar distance & ID mapper",
+        zhCase: "同时求出每个区县/网格到最近和次近（可扩展至任意 K 近）高铁站或国家级开发区的距离（km）及对应园区编号。",
+        enCase: "Compute distances (km) and benchmark IDs to the 1st, 2nd, ..., K-th nearest facilities using GEODESIC or PLANAR modes.",
+        cfg: `TARGET_IN_SHP  = r"./data/input/fishnet10.shp"\nBASE_IN_SHP    = r"./data/input/benchmark_patches.shp"\nBASE_ID_FIELD  = "Cluster_ID"\nK_NEIGHBORS    = 2\nDIST_METHOD    = "GEODESIC"` },
+      { id: "c23", repo: "core", folder: "03_distance_buffer_network", file: "buffer_overlap_modes_generator.py", noArc: false, out: "3-Mode .shp Buffers",
+        zh: "空间 DID 专用：保留重叠 / 纯净孤立无交叉 / 挖除交集净外环三态缓冲区", en: "Spatial DID 3-mode spillover buffer generator (Standalone & NoOverlap)",
+        zhCase: "评估试点区 10km/30km 溢出效应时，一键生成完整缓冲、剔除任何缓冲交叉污染的纯净孤立样本（StandaloneOnly）及净外环（NoOverlap）。",
+        enCase: "Auto-project to local UTM and build NoDissolve, StandaloneOnly (zero buffer overlap), and NoOverlap net spillover rings for Spatial DID.",
+        cfg: `IN_CORE_SHP         = r"./data/input/treatment_patches.shp"\nOUTPUT_SHP_DIR      = r"./data/output/buffer_three_modes"\nBUFFER_DISTANCES_M  = [10000, 30000, 50000]\nERASE_CORE_FEATURES = True` },
+      { id: "c24", repo: "core", folder: "03_distance_buffer_network", file: "adjacent_units_and_buffer_points_lookup.py", noArc: false, out: ".xlsx / .csv / .shp",
+        zh: "独立 GDB 测地线缓冲邻近县矩阵导出 & 缓冲区内点位汇总三合一", en: "Standalone geodesic neighbor matrix exporter & buffer points aggregator",
+        zhCase: "免打开 ArcGIS 工程，一键导出全国各县周边 50km 邻居县配对表 Excel（直接对接空间滞后项计算），或汇总缓冲圈内全部目标点位。",
+        enCase: "Export 50km/100km geodesic neighbor pairing Excel matrices without an active .aprx project, or aggregate points inside unit buffers.",
+        cfg: `LOOKUP_MODE       = "A_NEIGHBOR_MATRIX"\nIN_UNITS_FC       = r"./data/input/county_centroids.shp"\nBUFFER_RADIUS_STR = "50 Kilometers"\nOUT_NEIGHBOR_XLSX = r"./data/output/Neighbor_50km_Matrix.xlsx"` },
+      { id: "c25", repo: "core", folder: "03_distance_buffer_network", file: "spatial_lag_idw_neighbor_panel.py", noArc: false, out: ".csv + .dbf",
+        zh: "基于邻接关系表按距离倒数幂（1/d^p，去自环）计算多变量空间滞后面板", en: "Inverse-distance (1/d^p, self-loop excluded) spatial lag W*X panel builder",
+        zhCase: "结合邻近县表与历年/历月点图层，自动排除自身（w_ii=0 防内生自环）批量计算多个指标的反距离加权空间溢出面板变量 W·X。",
+        enCase: "Build SAR/SDM/SLX inverse-distance weighted neighbor lag panels across annual (YYYY) or monthly (YYYYMM) point layers with w_ii=0.",
+        cfg: `NEAR_TABLE_PATH = r"./data/input/neighbor_pairs.dbf"\nPOINTS_FOLDER   = r"./data/input/period_point_shps"\nPOINT_ID_FIELD  = "PAC"\nTARGET_COLUMNS  = []    # [] = auto-compute all numeric columns\nDISTANCE_POWER  = 1.0` },
+      { id: "c26", repo: "core", folder: "03_distance_buffer_network", file: "county_road_network_length_density.py", noArc: false, out: ".csv + .dbf",
+        zh: "动态双标准纬线 Albers 等积投影 + 按区划打断汇总线网里程与密度", en: "Custom dual-parallel Albers line network length (km) & density panel",
+        zhCase: "将历年公路、高铁、电网或河网线按县界精确打断，同步核算各县逐年总里程（LengthKm）与路网面积密度（DensKm2，km/km²）。",
+        enCase: "Dynamically customize Equal-Area Albers conic projection, split multi-year road/rail/river lines by zone polygons, and output length & density.",
+        cfg: `LINE_FOLDER     = r"./data/input/road_networks"\nZONE_POLYGON_FC = r"./data/input/county_boundaries.shp"\nZONE_ID_FIELD   = "PAC"\nOUT_FOLDER      = r"./data/output/network_density_panel"` },
+
+      // ==================== REPO 2: GeoSpatial-LUCC-Cloud-Viz (11 scripts) ====================
+      { id: "l01", repo: "lucc", folder: "01_lucc_transition_and_plotting", file: "lucc_tiled_pairwise_transition_csv.py", noArc: true, out: "Transition_*.csv",
+        zh: "零内存溢出！2048×2048 分块扫描大尺度 30m 土地利用逐年转移矩阵", en: "Memory-safe 2048x2048 tiled 30m LUCC pairwise transition matrix engine",
+        zhCase: "支持纯开源 Rasterio 与 ArcPy 双引擎，在 16G 普通笔记本上流式分块跑完全国或大流域 30m 分类栅格逐年转移方阵 CSV。",
+        enCase: "Stream billion-pixel 30m categorical rasters in 2048x2048 tiles via pure-Python Rasterio or ArcPy without MemoryError crashes.",
+        cfg: `TIF_DIR       = r"./data/input/lucc_rasters"\nMASK_SHP_PATH = r"./data/input/study_area_mask.shp"  # or None\nOUT_CSV_DIR   = r"./data/output/transition_matrices"\nTILE_SIZE     = 2048` },
+      { id: "l02", repo: "lucc", folder: "01_lucc_transition_and_plotting", file: "lucc_region_transition_and_heatmap.py", noArc: false, out: "600 DPI .png + .xlsx",
+        zh: "分区转移提取 + 内置 CLCD/CNLUCC/GLC 字典的 600 DPI 中英热力图", en: "Multi-region transition extractor + 600 DPI 95th-pct heatmaps & Excel",
+        zhCase: "采用 95% 分位数抗极值拉伸解决对角线大值掩盖细节难题，一键切换中英文期刊坐标轴并导出全区域跨期汇总 Excel（纯画图阶段免 ArcGIS）。",
+        enCase: "Built-in CLCD/CNLUCC/GLC dictionaries, 95th-percentile contrast stretching, ZH/EN journal axis toggle, 600 DPI PNGs, and master Excel export.",
+        cfg: `RUN_STAGE    = "PLOT_ONLY"   # "BOTH" | "EXTRACT_ONLY" | "PLOT_ONLY"\nCLASS_SCHEME = "CLCD"        # "CLCD" | "CNLUCC_L1" | "GLC_FCS30D" | "CUSTOM"\nPLOT_LANG    = "EN"          # "ZH" or "EN"\nPLOT_DPI     = 600` },
+      { id: "l03", repo: "lucc", folder: "01_lucc_transition_and_plotting", file: "lucc_change_frequency_counter.py", noArc: true, out: "ChangeCount .tif",
+        zh: "双引擎免 ArcGIS：长时序像元级土地变化频次热点计数器（0 ~ N-1 次）", en: "Dual-engine pixel-level cumulative land-cover change frequency counter",
+        zhCase: "逐年比对相邻期分类栅格，输出 30 年间每个像素累计发生地类转换的次数热点栅格（可选同步保存每两年 Change_Y1_Y2.tif 二值层）。",
+        enCase: "Count cumulative class transitions per pixel across decades via ArcPy or pure-Python Rasterio, with optional pairwise 0/1 change rasters.",
+        cfg: `INPUT_TIF_FOLDER            = r"./data/input/lucc_rasters"\nOUTPUT_TOTAL_COUNT_TIF      = r"./data/output/Total_Change_Count.tif"\nSAVE_PAIRWISE_BINARY_LAYERS = False` },
+      { id: "l04", repo: "lucc", folder: "01_lucc_transition_and_plotting", file: "plot_annual_sankey_plotly.py", noArc: true, out: "Interactive .html / PNG",
+        zh: "纯开源免 ArcGIS：剔除未变对角线的纯粹流转蓝红渐变交互桑基图", en: "Pure-Python off-diagonal land conversion interactive Sankey plotter",
+        zhCase: "自动剔除未变化对角线像元，支持乘单像元面积直接换算真实 km²，按流转规模赋予浅蓝→深红高亮流带，中英双语切换。",
+        enCase: "Remove unchanged diagonal cells, optionally convert pixel counts to km², and render blue-to-red magnitude gradient Plotly Sankey charts.",
+        cfg: `CSV_INPUT_DIR  = r"./data/output/transition_matrices"\nHTML_OUT_DIR   = r"./data/output/sankey_annual"\nPIXEL_AREA_KM2 = 0.0009   # 30m pixel -> km² (or None for pixel counts)\nPLOT_LANG      = "ZH"` },
+      { id: "l05", repo: "lucc", folder: "01_lucc_transition_and_plotting", file: "plot_5yr_alluvial_sankey_plotly.py", noArc: true, out: "Multi-step .html / PNG",
+        zh: "纯开源免 ArcGIS：连续 5 年/N 年多级冲积轨迹桑基图（Alluvial）", en: "Pure-Python multi-step consecutive-year Alluvial trajectory plotter",
+        zhCase: "将连续 5 年（如 2015→2016→...→2020）逐年转移串联在同一张 6 列节点演变图中，内置中英生态标准配色且随年份渐进加深。",
+        enCase: "Chain N consecutive annual transition matrices into a multi-column Alluvial diagram with ecological colors deepening across time.",
+        cfg: `CSV_INPUT_DIR     = r"./data/output/transition_matrices"\nSTART_YEARS       = [2000, 2005, 2010, 2015]\nWINDOW_SPAN_YEARS = 5\nPLOT_LANG         = "EN"` },
+      { id: "l06", repo: "lucc", folder: "01_lucc_transition_and_plotting", file: "plot_rank_size_log_asymptote.py", noArc: true, out: "600 DPI .png",
+        zh: "纯开源免 ArcGIS：城市位序-规模（Zipf）双对数拟合与三分位渐近图", en: "Journal-style Rank-Size (Zipf's Law) log-log OLS & tertile asymptote plot",
+        zhCase: "输入城市 GDP、人口或夜光 Excel/CSV，按全样本与区域分组拟合双对数回归并绘制头/中/尾部双向渐近虚线（自动锁定多子图统一纵轴）。",
+        enCase: "Fit Zipf log-log regressions across total and regional city groups with Head/Middle/Tail dashed asymptote arrows and unified subplot Y-axes.",
+        cfg: `INPUT_TABLE_PATH = r"./data/input/city_scale_data.xlsx"\nVALUE_COLUMN     = "GDP"\nGROUP_COLUMN     = "Region"   # or None\nPLOT_LANG        = "ZH"\nEXPORT_DPI       = 600` },
+      { id: "l07", repo: "lucc", folder: "02_gee_cloud_exporters", file: "gee_terraclimate_batch_export.js", noArc: true, out: "Drive GeoTIFF (.js)",
+        zh: "GEE 网页版：TerraClimate 12 大全球气候因子智能聚合缩放导出", en: "GEE Browser JS: 12-variable TerraClimate physical-unit batch exporter",
+        zhCase: "内置官方波段乘数字典，智能区分降水/蒸散年度累加（sum）与气温/辐射/干旱指数年度均值（mean），直接导出真实物理量纲 TIF。",
+        enCase: "Browser Code Editor script with official scale factors and smart auto annual reducer (sum for pr/pet/aet vs. mean for tmmx/srad/pdsi).",
+        cfg: `var ROI_ASSET_ID   = 'users/your_name/study_area';\nvar START_YEAR     = 1990;\nvar END_YEAR       = 2023;\nvar TARGET_VAR     = 'pr';      // pr, pet, aet, tmmx, tmmn, srad, vpd, pdsi\nvar ANNUAL_REDUCER = 'auto';` },
+      { id: "l08", repo: "lucc", folder: "02_gee_cloud_exporters", file: "gee_terraclimate_batch_export.py", noArc: true, out: "Drive GeoTIFF (.py)",
+        zh: "GEE Python 免手点自动版：3 秒后台提交几十年气候导出（免传矢量）", en: "Zero-click GEE Python API TerraClimate auto-submitter (supports BBOX)",
+        zhCase: "彻底告别在 GEE 网页右侧手动点击几百次 RUN！支持直接填写 [西经, 南纬, 东经, 北纬] 矩形框，几秒内全自动向云盘提交全部任务。",
+        enCase: "Auto-submit decades of annual or hundreds of monthly TerraClimate Drive tasks in seconds using BBOX_WGS84 without uploading any shapefile.",
+        cfg: `GEE_PROJECT_ID = "your-gcp-project-id"\nBBOX_WGS84     = [73.5, 18.0, 135.1, 53.6]  # or None to use ROI_ASSET_ID\nSTART_YEAR     = 1990\nEND_YEAR       = 2023\nTARGET_VAR     = "pet"` },
+      { id: "l09", repo: "lucc", folder: "02_gee_cloud_exporters", file: "gee_cropland_mrainland_annual_export.js", noArc: true, out: "30m Drive GeoTIFF (.js)",
+        zh: "GEE 网页版：任意年度 30m 影像集（耕地/土地覆被/水体）逐波段导出", en: "GEE Browser JS: Universal annual 30m ImageCollection band exporter",
+        zhCase: "同时兼容按年份元数据属性（time/year）和标准日期（filterDate）过滤的公开或私有 GEE 影像集合，逐年分波段裁剪导出。",
+        enCase: "Universal GEE ImageCollection annual compositor & band-by-band Drive exporter supporting both metadata PROPERTY and DATE filtering.",
+        cfg: `var COLLECTION_ID  = 'users/your_name/Annual_Collection';\nvar FILTER_MODE    = 'PROPERTY';  // 'PROPERTY' or 'DATE'\nvar YEAR_PROPERTY  = 'time';\nvar COMPOSITE_MODE = 'max';\nvar EXPORT_SCALE   = 30;` },
+      { id: "l10", repo: "lucc", folder: "02_gee_cloud_exporters", file: "gee_cropland_mrainland_annual_export.py", noArc: true, out: "30m Drive GeoTIFF (.py)",
+        zh: "GEE Python 免手点自动版：任意年度高分辨率影像集批量云端提交", en: "Zero-click GEE Python API universal annual ImageCollection exporter",
+        zhCase: "本地运行一键启动 30+ 年高分辨率分类栅格云端导出任务，下载后可直接无缝喂给本库模块 01 算分块转移矩阵与桑基图。",
+        enCase: "Launch 30+ years of 30m band-by-band GEE Drive exports automatically from terminal; outputs feed straight into Module 01 LUCC matrices.",
+        cfg: `GEE_PROJECT_ID = "your-gcp-project-id"\nCOLLECTION_ID  = "users/your_name/Annual_Collection"\nBBOX_WGS84     = [100.0, 32.0, 120.0, 42.0]\nSTART_YEAR     = 1990\nEND_YEAR       = 2020` },
+      { id: "l11", repo: "lucc", folder: "03_archive_batch_utilities", file: "batch_unrar_auto_rename_merge.py", noArc: true, out: "Flattened Files",
+        zh: "纯开源：多批次 .zip / .rar / .tar.gz 剥离嵌套目录防重名覆盖合并器", en: "Multi-format (.zip/.rar/.tar.gz) flattening & collision-safe merger",
+        zhCase: "将几十个嵌套多层文件夹的分幅遥感压缩包一键扁平化抽到同一目录，支持仅抽 .tif 后缀，遇同名文件自动编号 (1) 防静默覆盖。",
+        enCase: "Flatten deeply nested .zip, .tar.gz, and .rar downloads into one folder with optional extension filtering and collision-safe (1) renaming.",
+        cfg: `INPUT_ARCHIVE_DIR  = r"./data/input/raw_archives"\nOUTPUT_MERGED_DIR  = r"./data/output/extracted_merged"\nRECURSIVE_SCAN     = True\nONLY_EXTENSIONS    = {".tif"}   # or None for all files` },
+
+      // ==================== REPO 3: Eco-Econ-Thematic-Pipelines (19 scripts - PRIVATE) ====================
+      { id: "t01", repo: "thematic", folder: "01_desert_pv_tracking_panel", file: "pv_anchor_fusion_uid_backfill.py", noArc: false, out: "S_UID Tracked .shp",
+        zh: "[光伏治沙 Step 1A] 20m 锚点缓冲弥合裂隙与历年面内质心 S_UID 回填", en: "[Desert PV 1A] 20m anchor buffer gap-healing & historical S_UID backfill",
+        zhCase: "解决多源分年光伏遥感斑块跨年边界呼吸胀缩无唯一 ID 难题：最新年 20m 物理融合编码，历年 INSIDE 质心 50m 容差稳健回填。",
+        enCase: "Heal adjacent PV array gaps (20m buffer) on anchor year to mint persistent S_UIDs and backfill historical years via 50m INSIDE centroids.",
+        cfg: `root_input          = r"./data/input/raw_yearly_pv"\nroot_output         = r"./data/output/pv_uid_synced"\nid_field_name       = "S_UID"\nfuse_tolerance      = "20 Meters"\nmatch_search_radius = "50 Meters"` },
+      { id: "t02", repo: "thematic", folder: "01_desert_pv_tracking_panel", file: "pv_union_baseline_and_spatial_attr_join.py", noArc: false, out: "Baseline + Attr .shp",
+        zh: "[光伏治沙 Step 1B] 逆序逐年 Union 历史最大包络基准面与戈壁优先赋值", en: "[Desert PV 1B] Reverse-Union historical envelope & Gobi-priority join",
+        zhCase: "从最新年逆序执行 Union+Dissolve 构建历史最大包络基准面分配 TMP_GUID，空间挂载县级 PAC 与沙漠亚类（含戈壁 2342000 优先规则）。",
+        enCase: "Build historical maximum PV footprint envelope backward from 2025, assigning TMP_GUID, county PAC, and Gobi-priority desert CLASS.",
+        cfg: `root_input  = r"./data/input/raw_yearly_pv"\nroot_output = r"./data/output/pv_union_baseline"\npv2025_path = r"./data/input/raw_yearly_pv/pv2025.shp"` },
+      { id: "t03", repo: "thematic", folder: "01_desert_pv_tracking_panel", file: "pv_hole_fill_2km_cluster_and_sync.py", noArc: false, out: "Clustered .shp",
+        zh: "[光伏治沙 Step 2] CONTAINED_ONLY 仅填内洞精修与 2km 电站级聚类同步", en: "[Desert PV 2] Interior-only hole repair & 2km station Cluster_ID sync",
+        zhCase: "滤除 <0.0025km² 碎斑，仅填平斑块内部 <10,000m² 空洞而不改变外轮廓，按 2km 融合缓冲生成电站项目级 Cluster_ID 并同步历年。",
+        enCase: "Drop tiny noise polygons, fill interior holes (<10,000m²) without altering outer boundaries, and cluster arrays within 2km into station IDs.",
+        cfg: `temp_work_dir  = r"./data/scratch/ArcTemp"\nmask_shp       = r"./data/input/province.shp"\ninput_polygons = r"./data/input/baseline_pv.shp"\noutput_folder  = r"./data/output/pv_clustered"` },
+      { id: "t04", repo: "thematic", folder: "01_desert_pv_tracking_panel", file: "pv_under_panel_desert_subtype_area.py", noArc: false, out: "S_1010..S_3000 .shp",
+        zh: "[光伏治沙 Step 3A] Albers 最大重叠定县与板下 6 类沙地细分面积核算", en: "[Desert PV 3A] Equal-area county lock & 6-subtype under-panel sand area",
+        zhCase: "在 Asia Albers (102025) 下锁定跨县斑块唯一归属县 PAC，精确拆解每块光伏板下流动/半流动/半固定/固定沙地、戈壁与盐碱地面积(km²)。",
+        enCase: "Lock unique county PAC by maximum overlap under Albers 102025 and decompose under-panel area across 6 sand, Gobi, and saline-alkali subtypes.",
+        cfg: `pv_folder     = r"./data/input/pv_clustered"\ndesert_shp    = r"./data/input/sand_subtypes.shp"\ncounty_shp    = r"./data/input/county.shp"\noutput_folder = r"./data/output/pv_under_panel_sand"` },
+      { id: "t05", repo: "thematic", folder: "01_desert_pv_tracking_panel", file: "pv_provincial_annual_desert_summary.py", noArc: false, out: "Provincial .csv",
+        zh: "[光伏治沙 Step 3B] 全国分省逐年“光伏治沙 vs 非沙光伏”宏观台账汇总", en: "[Desert PV 3B] Provincial-annual sand-control vs non-desert PV ledger",
+        zhCase: "按省份、年份与治沙属性汇总精确等积面积面板 CSV，并附带治沙光伏微观斑块记录快速筛选导出器。",
+        enCase: "Export provincial-annual CSV summary tables contrasting sand-control PV vs. non-desert PV alongside micro-patch record filters.",
+        cfg: `base_dir     = r"./data/input/pv_provincial_sync"\nprovince_shp = r"./data/input/pv_provincial_sync/province.shp"` },
+      { id: "t06", repo: "thematic", folder: "01_desert_pv_tracking_panel", file: "pv_pairwise_centroid_boundary_dist.py", noArc: false, out: "C_DIST & B_DIST .shp",
+        zh: "[光伏治沙 Step 4A] 逐年累积电站间最近质心距离与边界最短距离引擎", en: "[Desert PV 4A] Cumulative inter-patch centroid & boundary distance engine",
+        zhCase: "在内存中对逐年存量电站（Inst_year <= t）同步求解最近质心距离与多边形边界距离，自动排除聚类后质心嵌套在内部产生的伪近邻。",
+        enCase: "In-memory cumulative (Inst_year <= t) nearest centroid and polygon boundary distance solver excluding nested cluster pseudo-neighbors.",
+        cfg: `in_pv_shp     = r"./data/input/pv_a_10_22.shp"\noutput_folder = r"./data/output/pva_yearly_dist"` },
+      { id: "t07", repo: "thematic", folder: "01_desert_pv_tracking_panel", file: "pv_fishnet_annual_exist_and_near_dist.py", noArc: false, out: "3km/5km DID .shp",
+        zh: "[光伏治沙 Step 4B] 3km / 5km 多尺度渔网逐年光伏存在性与最近距离 DID 面板", en: "[Desert PV 4B] 3km/5km fishnet annual PV_Exist & PV_Dist_km DID panel",
+        zhCase: "联合样本白名单 DBF 内连接过滤，批量生成 3km 与 5km 网格逐年处理变量 PV_Exist (0/1) 与距离强度变量 PV_Dist_km。",
+        enCase: "Join sample whitelist DBFs and generate 3km/5km fishnet annual treatment (PV_Exist 0/1) and proximity (PV_Dist_km) Spatial DID panels.",
+        cfg: `dbf_path    = r"./data/input/pv_whitelist.dbf"\nshp_path    = r"./data/input/pv_a_10_22.shp"\nfishnet_3km = r"./data/input/fishnet3km.shp"\nfishnet_5km = r"./data/input/fishnet5km.shp"` },
+      { id: "t08", repo: "thematic", folder: "01_desert_pv_tracking_panel", file: "pv_excel_panel_to_monthly_point_shps.py", noArc: false, out: "pv_YYYYMM.shp",
+        zh: "[光伏治沙 Step 4C] 县级月度光伏 Excel 面板批量转空间点图层序列", en: "[Desert PV 4C] County-month Excel panel to pv_YYYYMM.shp converter",
+        zhCase: "按 PAC 匹配县中心经纬度，按年月分组导出 WGS84 点图层序列，无缝对接核心库 03-6 计算反距离加权空间溢出面板。",
+        enCase: "Match county-month Excel panels to county centroid coordinates and export monthly pv_YYYYMM.shp layers for Spatial Lag IDW.",
+        cfg: `excel_file = r"./data/input/pv_monthly_panel.xlsx"\ncounty_shp = r"./data/input/county_point.shp"\nout_folder = r"./data/output/monthly_points"\nID_COL     = "PAC"` },
+
+      // Pipeline 02: Dual-Basemap Desertification (5 scripts)
+      { id: "t09", repo: "thematic", folder: "02_dual_basemap_desert_purification", file: "desert_historical_max_union_raster.py", noArc: false, out: "all_desert_union.tif",
+        zh: "[双底图治沙 Step 1] 40 年沙漠栅格逐年落盘 MAXIMUM 历史最大并集样本框", en: "[Dual-Basemap 1] Disk-safe 40-yr MAXIMUM union fixed study-frame builder",
+        zhCase: "逐年求 MAXIMUM 并实时落盘临时 GDB（彻底杜绝 40 幅大图一次性塞入内存卡死），锁定跨期不滑动的固定研究区基准框。",
+        enCase: "Iteratively compute pairwise MAXIMUM on disk across 1985–2024 binary desert rasters to lock a time-invariant study frame without RAM overflow.",
+        cfg: `raster_dir       = r"./data/input/sand"\nscratch_gdb_path = r"./data/scratch/union_work.gdb"\nout_union_raster = r"./data/output/all_desert_union.tif"` },
+      { id: "t10", repo: "thematic", folder: "02_dual_basemap_desert_purification", file: "desert_clcd_purify_audit_and_sankey.py", noArc: false, out: "Pure Panels + Audit .csv",
+        zh: "[双底图治沙 Step 2] 双底图交叉提纯真实纯沙(7)与非沙裸地(10)及冲突审计", en: "[Dual-Basemap 2] Pure_Sand vs NonSand_Barren purification & audit engine",
+        zhCase: "对应配套方法论白皮书：从 CLCD 裸地中剥离盐碱地/干涸河床/裸岩戈壁（赋码 10），输出纯沙长宽面板、草沙冲突一致性审计表与桑基表。",
+        enCase: "Separate CLCD Barren (7) into verified Pure_Sand (7) vs. Other_NonSand_Barren (10), outputting long/wide panels and conservation audit tables.",
+        cfg: `sand_folder    = r"./data/input/sand"\nlanduse_folder = r"./data/input/landuse"\nunion_raster   = r"./data/input/all_desert_union.tif"\noutput_folder  = r"./data/output/Output_Panel_Pure"` },
+      { id: "t11", repo: "thematic", folder: "02_dual_basemap_desert_purification", file: "desert_county_start_end_net_change.py", noArc: false, out: "County NetChange .csv",
+        zh: "[双底图治沙 分支] 分县首尾年份沙化转入(0→1)与治沙退缩(1→0)净变化核算", en: "[Dual-Basemap Branch] County start-end desertification inflow/outflow table",
+        zhCase: "过滤 255 背景值后通过 start*10 + end 代数叠加与 TabulateArea，一次性输出全国各县期初、期末、新增沙化与治沙恢复平方公里数。",
+        enCase: "Compute county-level initial sand, terminal sand, newly desertified (0->1), and restored (1->0) km² via start*10 + end algebra.",
+        cfg: `raster_dir       = r"./data/input/sand"\ncounty_shp       = r"./data/input/county.shp"\nout_csv          = r"./data/output/sand_start_end_analysis.csv"\nscratch_gdb_path = r"./data/scratch/scratch.gdb"` },
+      { id: "t12", repo: "thematic", folder: "02_dual_basemap_desert_purification", file: "desert_polygon_merge_erase_buffers.py", noArc: false, out: "Pure Sand + 50/100km .shp",
+        zh: "[双底图治沙 Step 3A] 历史纯沙矢量擦除戈壁/风蚀/盐碱掩膜与外延缓冲带", en: "[Dual-Basemap 3A] Pure-dune polygon merge, Gobi/saline erase & buffers",
+        zhCase: "合并历史纯沙丘矢量并擦除戈壁、风蚀地与盐碱地非沙掩膜，构建纯净沙地核心区及 50km / 100km 测地线外延缓冲带。",
+        enCase: "Merge historical dune vectors, erase Gobi/wind-eroded/saline masks, and extract 50km/100km outer evaluation buffers.",
+        cfg: `BASE_DIR       = r"./data/input/sand1974"\nIN_DESERT_SHPS = ["Desert_Ch_200.shp"]\nIN_ERASE_SHPS  = ["Gobi_Ch_200.shp", "Wind_eroded_land_Ch_200.shp"]` },
+      { id: "t13", repo: "thematic", folder: "02_dual_basemap_desert_purification", file: "desert_multiframework_1974_2000_engine.py", noArc: false, out: "Tables 01-02 + Maps .tif",
+        zh: "[双底图治沙 Step 3B] V9.0 裁剪前置多框架引擎：十大沙漠与退沙双汇分解", en: "[Dual-Basemap 3B] V9.0 multi-framework engine: Eco_Sink vs Human_Sink",
+        zhCase: "内置 0.5° 折线致密化防 Albers 变形的十大沙漠容器，先局部裁剪防卡死，一键核算退沙去向中的生态恢复汇（林灌草水湿）vs 人工开发汇（耕建）。",
+        enCase: "V9.0 clip-first engine with 0.5-deg vertex-densified 10-desert containers decomposing sand retreat into Ecological vs. Human Development Sinks.",
+        cfg: `DIR_1974 = r"./data/input/desert_1974_albers"\nDIR_2000 = r"./data/input/desert_2000_albers"` },
+
+      // Pipeline 03: Isohyet Shift (4 scripts)
+      { id: "t14", repo: "thematic", folder: "03_isohyet_fluctuation_gravity_shift", file: "isohyet_contour_annual_extractor.py", noArc: false, out: "contour_results.shp",
+        zh: "[降水线迁移 分支A1] 历年降水量栅格 400mm / 800mm 等值线批量提取汇总", en: "[Isohyet A1] Batch annual 400mm/800mm precipitation contour extractor",
+        zhCase: "遍历逐年降水量栅格序列，批量生成 400mm 半湿润线与 800mm 湿润线并汇总写入带 [year, contour] 属性的统一线要素图层。",
+        enCase: "Extract 400mm and 800mm contours across annual precipitation rasters into a single unified [year, contour] polyline shapefile.",
+        cfg: `ras_dir        = r"./data/input/annual_precip"\nout_dir        = r"./data/output/contours"\ncontour_values = [400, 800]` },
+      { id: "t15", repo: "thematic", folder: "03_isohyet_fluctuation_gravity_shift", file: "isohyet_fluctuation_polygon_and_clip_area.py", noArc: false, out: "Move_GDB + County .csv",
+        zh: "[降水线迁移 分支A2] 相邻年摆动“夹心面”闭合构建与分县受冲击面积核算", en: "[Isohyet A2] Interannual fluctuation sandwich polygon & county area panel",
+        zhCase: "将相邻两年等值线融合后用 ExtendLine(10km) 延伸搭接国界保证闭合转面，批量裁剪全国县界核算受气候分界线摆动冲击的测地线面积(km²)。",
+        enCase: "Extend adjacent-year contour endpoints (10km) onto national borders to close interannual swing polygons and compute county shocked geodesic area.",
+        cfg: `contour_shp  = r"./data/input/contour400.shp"\nboundary_shp = r"./data/input/national_border.shp"\nout_gdb      = r"./data/output/fluctuation_zones.gdb"` },
+      { id: "t16", repo: "thematic", folder: "03_isohyet_fluctuation_gravity_shift", file: "isohyet_gravity_center_multiscale.py", noArc: false, out: "Centroids .csv + .shp",
+        zh: "[降水线迁移 分支B1] 去海岸贴边伪影（-15km负缓冲）多尺度空间重心提取", en: "[Isohyet B1] Coastal-artifact-free (-15km buffer) multiscale gravity center",
+        zhCase: "对全期/10yr/5yr/逐年降水栅格平滑后提取 400mm 线，剔除 <100km 闭合碎线并用国界 -15km 内陆负缓冲剥离海岸伪影，导出精确重心序列。",
+        enCase: "Extract full/10yr/5yr/annual 400mm centroids after focal smoothing, <100km loop removal, -15km inland coastal buffering, and PAEK smoothing.",
+        cfg: `arcpy.env.workspace = r"./data/input/annual_precip"\nmask_shp            = r"./data/input/national_border.shp"\noutput_dir          = r"./data/output/gravity_centers"` },
+      { id: "t17", repo: "thematic", folder: "03_isohyet_fluctuation_gravity_shift", file: "gravity_center_vincenty_shift_trend.py", noArc: true, out: "Shift .csv + Trend .png",
+        zh: "[降水线迁移 分支B2] 纯 Python：WGS84 Vincenty 椭球位移速率与方位角双联图", en: "[Isohyet B2] Pure-Python WGS84 Vincenty ellipsoid shift & azimuth plotter",
+        zhCase: "免安装 ArcGIS！基于 WGS84 椭球大地线迭代公式精确计算相邻年重心的球面迁移公里数与方位角(0–360°)，输出 5 年滑动趋势双联图。",
+        enCase: "Pure-Python iterative WGS84 Vincenty geodesic distance (km) and azimuth solver outputting shift CSVs and 5-yr moving-average dual trend plots.",
+        cfg: `csv_in     = r"./data/output/table_400mm_centroid.csv"\ncsv_out    = r"./data/output/centroid_with_vincenty_shift.csv"\nfig_out    = r"./data/output/centroid_shift_trend.png"\nmin_len_km = 100` },
+
+      // Pipeline 04: Central Asia (2 scripts)
+      { id: "t18", repo: "thematic", folder: "04_central_asia_lucc_ndvi_breakpoint", file: "central_asia_glc_reclass_and_lucc_ndvi_panel.py", noArc: false, out: "Region×LUCC NDVI .dbf",
+        zh: "[中亚断点回归 Step 1] GLC 30m 双体系重分类、阶梯年份对齐与政区×地类 NDVI 合成", en: "[Central Asia 1] 30m GLC reclass, stepwise alignment & Region×LUCC NDVI panel",
+        zhCase: "对齐早期 5 年一期与后期逐年 GLC 30m 土地利用，预栅格化政区后通过单次 Combine 极速提取 1982–2022 各国各省每种地类内部的纯净 NDVI 宽面板。",
+        enCase: "Align 5-yr and annual 30m GLC maps across 1982–2022, pre-rasterize regions at 30m, and synthesize pure Region x LandCover NDVI wide panels.",
+        cfg: `lc_src_folder     = r"./data/input/glc_30m_raw"\ntif_output_folder = r"./data/output/glc_reclass_albers"\nsr_albers         = arcpy.SpatialReference(102025)\ncell_size         = 30` },
+      { id: "t19", repo: "thematic", folder: "04_central_asia_lucc_ndvi_breakpoint", file: "central_asia_5countries_ndvi_breakpoint_plot.py", noArc: true, out: "300 DPI Breakpoint .png",
+        zh: "[中亚断点回归 Step 2] 纯 Python：五国各植被 1990 结构断点分段 OLS 回归出图", en: "[Central Asia 2] Pure-Python 1990 structural breakpoint piecewise OLS plotter",
+        zhCase: "免安装 ArcGIS！自动拆分中亚五国与区域总均值，以 1990 年制度转型为垂直断点分别拟合前后两段 OLS 斜率、R² 与显著性 P 值并批量出图。",
+        enCase: "Pure-Python piecewise OLS trend fitter testing pre- vs. post-1990 structural slope reversals (slope, R², P-value) across KZ, UZ, TM, KG, TJ.",
+        cfg: `base_path  = r"./data/input/ndvi_panel_summary"\nfile_name  = "central_asia_lucc_ndvi_1982_2022.xlsx"\noutput_dir = r"./data/output/breakpoint_plots_300dpi"` }
+    ];
+
+    const PIPELINE_DIAGRAMS = [
+      {
+        key: "p1",
+        zhTab: "专题 01 · 沙漠光伏追踪与板下治沙 (8脚本)",
+        enTab: "Pipeline 01 · Desert PV Sand-Control (8)",
+        zhSummary: "解决遥感分年光伏斑块跨期胀缩无唯一 ID、内部细碎空洞及难以剥离“真实板下沙地治理面积”三大痛点，构建电站级、省级与 3km/5km 渔网 DID 面板。",
+        enSummary: "Resolves cross-year polygon breathing, interior ring holes, and under-panel sand subtype decomposition across station, provincial, and 3km/5km Spatial DID scales.",
+        steps: [
+          { zhT: "Step 1 · 跨期唯一追踪 ID", enT: "Step 1 · Persistent UID", zhD: "20m 锚点融合弥合裂隙回填 S_UID，或逆序 Union 最大包络面", enD: "20m anchor buffer fusion (S_UID) or reverse Union envelope" },
+          { zhT: "Step 2 · 内洞精修与电站聚类", enT: "Step 2 · Hole Fill & 2km Cluster", zhD: "CONTAINED_ONLY 仅填内洞不改外廓 + 2km 融合生成 Cluster_ID", enD: "Interior-only hole repair + 2km station Cluster_ID sync" },
+          { zhT: "Step 3 · 板下 6 类沙地等积拆解", enT: "Step 3 · 6-Subtype Sand Area", zhD: "Albers(102025) 最大重叠定县 + 拆解流动/半固定/固定/戈壁/盐碱", enD: "Albers county lock + 6-subtype under-panel sand km² ledger" },
+          { zhT: "Step 4 · 多尺度空间计量面板", enT: "Step 4 · Econometric Panels", zhD: "斑块集聚距离 + 3km/5km 渔网 DID + 县月度点对接空间滞后", enD: "Inter-patch distance + 3km/5km DID grids + monthly IDW points" }
+        ]
+      },
+      {
+        key: "p2",
+        zhTab: "专题 02 · 北方沙漠化双底图提纯 (5脚本+白皮书)",
+        enTab: "Pipeline 02 · Dual-Basemap Sand Purification (5)",
+        zhSummary: "针对直接将 CLCD 裸地(7)当作沙地混入盐碱地/河床/裸岩戈壁的严重测量误差，利用历史最大并集锁死样本框，双底图交叉提纯真实纯沙并分解退沙生态汇与人工汇。",
+        enSummary: "Eliminates measurement error in generic CLCD Barren (7) by locking a 40-yr max-union frame, separating Pure_Sand (7) from non-sand barren (10), and decomposing Eco vs. Human sinks.",
+        steps: [
+          { zhT: "Step 1 · 历史最大并集锁样本框", enT: "Step 1 · Max-Union Fixed Frame", zhD: "40 年二值沙漠栅格逐年求 MAXIMUM 实时落盘 GDB 防爆内存", enD: "Iterative disk-backed MAXIMUM across 1985–2024 desert rasters" },
+          { zhT: "Step 2 · 双底图提纯与冲突审计", enT: "Step 2 · Dual-Basemap Purify", zhD: "CLCD=7 & 沙=1 确认为纯沙(7)；沙=0 剥离为非沙裸地(10) + 守恒核验", enD: "Split Pure_Sand(7) vs NonSand_Barren(10) + grass-sand audit" },
+          { zhT: "Step 3 · 去戈壁多框架与致密化容器", enT: "Step 3 · 0.5° Densified Containers", zhD: "擦除 1974/2000 戈壁风蚀盐碱 + 0.5° 折线致密化十大沙漠防变形", enD: "Erase Gobi/saline masks + 0.5-deg vertex-densified 10 deserts" },
+          { zhT: "Step 4 · V9.0 退沙双汇分解引擎", enT: "Step 4 · Eco vs Human Sinks", zhD: "裁剪前置防卡死，核算退沙去向：生态恢复汇 vs 人工开发汇", enD: "Clip-first accounting of Ecological vs. Human Development Sinks" }
+        ]
+      },
+      {
+        key: "p3",
+        zhTab: "专题 03 · 400mm 等降水线夹心面与重心 (4脚本)",
+        enTab: "Pipeline 03 · Isohyet Swing & Vincenty Gravity (4)",
+        zhSummary: "同时量化气候分界线年际南北摆动扫过的“夹心多边形分县受冲击面积”，以及剔除海岸线贴边伪影后的 WGS84 椭球真实大地线重心迁移轨迹。",
+        enSummary: "Measures county-level area shocked by interannual isohyet fluctuation polygons alongside coastal-artifact-free WGS84 Vincenty ellipsoid gravity migration.",
+        steps: [
+          { zhT: "分支A1 · 历年 400/800mm 线提取", enT: "Branch A1 · Annual Contours", zhD: "ContourList 批量提取历年等降水线汇总至统一属性线图层", enD: "Batch extract annual 400/800mm contours into unified polyline" },
+          { zhT: "分支A2 · 线头延伸闭合摆动夹心面", enT: "Branch A2 · Sandwich Polygons", zhD: "ExtendLine(10km) 搭接国界闭合转面，批量裁剪县界算测地线面积", enD: "ExtendLine(10km) onto national border + county AREA_GEODESIC" },
+          { zhT: "分支B1 · -15km 负缓冲去海岸伪影", enT: "Branch B1 · Coastal Debiasing", zhD: "删 <100km 闭合碎线 + 国界 -15km 向内缓冲提取多尺度纯净重心", enD: "Drop <100km loops + -15km inland buffer multiscale centroids" },
+          { zhT: "分支B2 · 纯 Python Vincenty 椭球轨迹", enT: "Branch B2 · Vincenty Geodesic", zhD: "WGS84 椭球迭代解算年际位移公里数、方位角与 5 年滑动双联图", enD: "Pure-Python WGS84 ellipsoid distance, azimuth & 5-yr trend plot" }
+        ]
+      },
+      {
+        key: "p4",
+        zhTab: "专题 04 · 中亚政区×地类 NDVI 与 1990 断点 (2脚本)",
+        enTab: "Pipeline 04 · Central Asia LUCC×NDVI Breakpoint (2)",
+        zhSummary: "对齐 1982–2022 非均匀时间间隔的 30m 土地覆被与逐年 NDVI，单次 Combine 合成各国各省每种地类纯净绿度面板，并检验 1990 制度转型前后的结构断点。",
+        enSummary: "Aligns 41-year (1982–2022) 30m GLC maps with annual NDVI via pre-rasterized Region x LUCC Combine, testing 1990 structural slope reversals across 5 countries.",
+        steps: [
+          { zhT: "Step 1 · 30m 双体系重分类与阶梯对齐", enT: "Step 1 · Stepwise Alignment", zhD: "Albers 30m 投影 + 16类/9类映射 + get_lc_year 对齐 41 年序列", enD: "16/9-class reclass + stepwise mapping across 5-yr & annual maps" },
+          { zhT: "Step 2 · 政区预栅格化 × 地类 Combine", enT: "Step 2 · Region×LUCC Combine", zhD: "一次 ZonalStats + Pandas 透视合成 [政区, 年份, N_1..N_k] 宽表", enD: "Single-pass Combine + ZonalStats pivoted into wide NDVI panel" },
+          { zhT: "Step 3 · 纯 Python 1990 结构断点拟合", enT: "Step 3 · 1990 Piecewise OLS", zhD: "自动拆分五国与区域总计，分别拟合 1990 前后斜率、R² 与 P 值", enD: "Pre/post-1990 OLS slopes, R², and P-values per country & class" },
+          { zhT: "Step 4 · 300 DPI 趋势反转批量出图", enT: "Step 4 · 300 DPI Batch Plots", zhD: "生成全套分国别、分植被类型的制度断点前后绿度趋势对比图", enD: "Export publication-ready 300 DPI structural breakpoint figures" }
+        ]
+      }
+    ];
+
+    // ============================================================================
+    // 2. APPLICATION STATE & BILINGUAL UI DICTIONARY
+    // ============================================================================
+    const state = {
+      lang: "zh",
+      activeRepo: "all",
+      activeModule: "all",
+      accessFilter: "all",
+      arcgisFreeOnly: false,
+      searchQuery: "",
+      activePipelineIdx: 0,
+      currentModalScript: null
+    };
+
+    const UI_TEXT = {
+      zh: {
+        navSubtitle: "空间计量面板 · 遥感批处理 · 生态专题多库联合门户",
+        navRepos: "三大仓库",
+        navExplorer: "脚本检索",
+        navPipelines: "专题流程图",
+        btnAddScript: "新增脚本向导",
+        langLabel: "English",
+        heroKicker: "2 个公开通用算子库 + 1 个私密论文专题复现库 · 统一导航门户",
+        heroTitle: "面向空间计量经济学与生态遥感的模块化代码库联合门户",
+        heroDesc: "将“日常高频通用空间统计与遥感算子”同“课题组专题论文复现流水线”解耦为三大标准化 GitHub 仓库：前两库 37 个 100% 参数化脚本全面开源，第三库 19 个专题管线脚本支持流程图在线预览与受邀/审稿有条件访问。",
+        kpiTotal: "标准化 Python / GEE 脚本",
+        kpiPublic: "Public 开源即用算子 (库1+库2)",
+        kpiOpenSource: "免安装 ArcGIS 纯开源/云端脚本",
+        kpiPrivate: "Private 专题管线脚本 + 方法白皮书",
+        secReposTitle: "一、 三大代码库架构与访问权限总览",
+        secReposSub: "点击任意仓库卡片可在下方一键筛选该库脚本；前两库可直接打开 GitHub 源码，第三库设为 Private 提供有条件申请通道。",
+        companionLinkTxt: "联动开源库：Console-Policy-Capture (政策面板采集)",
+        secExplorerTitle: "二、 全量脚本场景检索与配置速查器",
+        secExplorerSub: "支持按科研问题、输入输出格式（如 Stata .dta / .nc / 桑基图 / Spatial DID）实时过滤，一键复制顶部【用户参数配置区】。",
+        searchPlaceholder: "搜索脚本名、科研场景或格式（例如：Stata、降水 .nc、桑基图、DID 缓冲区、GEE、光伏）...",
+        Reset: "重置筛选",
+        zeroGisHint: "💡 零 ArcGIS 界面友好：所有脚本只需改顶部参数区即可命令行运行",
+        emptyTitle: "没有找到匹配的脚本",
+        emptySub: "请尝试清空搜索词或点击右上角“重置筛选”。",
+        pipeBadgeTxt: "Repo 3 私密专题库 · 公开方法论架构展示（保护未刊发源码）",
+        secPipeTitle: "三、 四大科研专题数据处理管线图鉴",
+        btnReqRepo3Lbl: "申请专题库访问权限",
+        viewConfig: "配置与用法",
+        openGithub: "GitHub 源码",
+        reqAccess: "申请访问",
+        filterThisRepo: "筛选本库脚本",
+        visitRepo: "进入 GitHub 仓库",
+        privateGate: "申请受邀访问",
+        noArcBadge: "免 ArcGIS 纯开源",
+        arcBadge: "ArcGIS Pro (ArcPy)",
+        lblModalScenario: "真实科研应用案例",
+        lblModalEnv: "运行环境要求",
+        lblModalOut: "标准输出格式",
+        lblModalConfig: "顶部【用户参数配置区】示例（直接修改即可运行）",
+        lblCopyBtn: "复制配置片段",
+        lblModalCmd: "终端一键运行命令",
+        copiedToast: "已成功复制到剪贴板！"
+      },
+      en: {
+        navSubtitle: "Spatial Econometrics · Remote Sensing · Empirical Pipelines Hub",
+        navRepos: "3 Repositories",
+        navExplorer: "Script Explorer",
+        navPipelines: "Pipeline Flows",
+        btnAddScript: "Add Script Wizard",
+        langLabel: "简体中文",
+        heroKicker: "2 PUBLIC UNIVERSAL TOOLKITS + 1 PRIVATE REPLICATION REPOSITORY",
+        heroTitle: "Modular Geo-Econometrics & Remote Sensing Code Ecosystem",
+        heroDesc: "Decoupling everyday general-purpose spatial & remote-sensing operators from proprietary research replication workflows across 3 standardized GitHub repositories: 37 public plug-and-play scripts plus 19 conditional-access thematic pipeline scripts.",
+        kpiTotal: "Standardized Python / GEE Scripts",
+        kpiPublic: "Public Open-Source Operators (Repos 1–2)",
+        kpiOpenSource: "No-ArcGIS Pure Python / GEE Cloud Scripts",
+        kpiPrivate: "Private Pipeline Scripts + Whitepaper",
+        secReposTitle: "1. Three-Repository Architecture & Access Tiers",
+        secReposSub: "Click any repository card to filter its scripts below. Repos 1 & 2 open directly on GitHub; Repo 3 is Private with conditional academic/reviewer access.",
+        companionLinkTxt: "Companion Repo: Console-Policy-Capture (.gov.cn Scraper)",
+        secExplorerTitle: "2. Interactive Script Finder & Config Inspector",
+        secExplorerSub: "Filter by empirical method, data format (Stata .dta, NetCDF, Sankey, Spatial DID, GEE), and copy top configuration blocks in one click.",
+        searchPlaceholder: "Search filename, research use case, or format (e.g., Stata, NetCDF, Sankey, Spatial DID, GEE, PV)...",
+        Reset: "Reset Filters",
+        zeroGisHint: "💡 Zero-GIS-GUI Friendly: Edit 3–5 top config lines & run from terminal",
+        emptyTitle: "No matching scripts found",
+        emptySub: "Try clearing the search query or clicking 'Reset Filters'.",
+        pipeBadgeTxt: "Repo 3 Private Replication Workflows · Public Methodology Blueprint",
+        secPipeTitle: "3. Four Thematic Research Pipeline Schematics",
+        btnReqRepo3Lbl: "Request Private Repo Access",
+        viewConfig: "Config & Usage",
+        openGithub: "View on GitHub",
+        reqAccess: "Request Access",
+        filterThisRepo: "Filter Repo Scripts",
+        visitRepo: "Open GitHub Repo",
+        privateGate: "Request Access",
+        noArcBadge: "No-ArcGIS Open Source",
+        arcBadge: "ArcGIS Pro (ArcPy)",
+        lblModalScenario: "Real-World Empirical Use Case",
+        lblModalEnv: "Runtime Environment",
+        lblModalOut: "Standard Output",
+        lblModalConfig: "Top [USER CONFIGURATION BLOCK] Preview",
+        lblCopyBtn: "Copy Config",
+        lblModalCmd: "Terminal Run Command",
+        copiedToast: "Copied to clipboard!"
+      }
+    };
+
+    // ============================================================================
+    // 3. CLIPBOARD & TOAST HELPERS (Sandbox-safe, zero alert/prompt)
+    // ============================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastMsg").textContent = msg;
+      box.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 2400);
+    }
+
+    function copyTextSafe(text) {
+      const t = UI_TEXT[state.lang];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(t.copiedToast)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(UI_TEXT[state.lang].copiedToast);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ============================================================================
+    // 4. RENDERING FUNCTIONS
+    // ============================================================================
+    function getCounts() {
+      const total = HUB_SCRIPTS.length;
+      const pub = HUB_SCRIPTS.filter(s => REPOS_CONFIG[s.repo].visibility === "public").length;
+      const priv = total - pub;
+      const noArc = HUB_SCRIPTS.filter(s => s.noArc).length;
+      return { total, pub, priv, noArc };
+    }
+
+    function renderStaticLabels() {
+      const t = UI_TEXT[state.lang];
+      const counts = getCounts();
+
+      document.getElementById("navSubtitle").textContent = t.navSubtitle;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (t[k]) el.textContent = t[k];
+      });
+      document.getElementById("langLabel").textContent = t.langLabel;
+      document.getElementById("heroKicker").textContent = t.heroKicker;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("kpiTotal").textContent = t.kpiTotal;
+      document.getElementById("kpiPublic").textContent = t.kpiPublic;
+      document.getElementById("kpiOpenSource").textContent = t.kpiOpenSource;
+      document.getElementById("kpiPrivate").textContent = t.kpiPrivate;
+
+      document.getElementById("secReposTitle").textContent = t.secReposTitle;
+      document.getElementById("secReposSub").textContent = t.secReposSub;
+      document.getElementById("companionLinkTxt").textContent = t.companionLinkTxt;
+      document.getElementById("secExplorerTitle").textContent = t.secExplorerTitle;
+      document.getElementById("secExplorerSub").textContent = t.secExplorerSub;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("lblReset").textContent = t.Reset;
+      document.getElementById("zeroGisHint").textContent = t.zeroGisHint;
+      document.getElementById("emptyTitle").textContent = t.emptyTitle;
+      document.getElementById("emptySub").textContent = t.emptySub;
+      document.getElementById("pipeBadgeTxt").textContent = t.pipeBadgeTxt;
+      document.getElementById("secPipeTitle").textContent = t.secPipeTitle;
+      document.getElementById("btnReqRepo3Lbl").textContent = t.btnReqRepo3Lbl;
+
+      const noArcBtn = document.getElementById("btnToggleNoArcgis");
+      document.getElementById("lblNoArcgis").textContent = state.lang === "zh"
+        ? `仅看免安装 ArcGIS (${counts.noArc})`
+        : `No-ArcGIS Only (${counts.noArc})`;
+      if (state.arcgisFreeOnly) {
+        noArcBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-600 bg-sky-600 text-white shadow-sm transition";
+      } else {
+        noArcBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 transition";
+      }
+
+      // Access Tabs
+      const accLabels = state.lang === "zh"
+        ? { all: `全部 (${counts.total})`, public: `🟢 公开开源 (${counts.pub})`, private: `🔒 私密受限 (${counts.priv})` }
+        : { all: `All (${counts.total})`, public: `🟢 Public (${counts.pub})`, private: `🔒 Private (${counts.priv})` };
+      document.querySelectorAll(".access-tab").forEach(btn => {
+        const mode = btn.getAttribute("data-access");
+        btn.textContent = accLabels[mode];
+        if (state.accessFilter === mode) {
+          btn.className = "access-tab flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition";
+        } else {
+          btn.className = "access-tab flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition";
+        }
+      });
+    }
+
+    function renderRepoCards() {
+      const t = UI_TEXT[state.lang];
+      const grid = document.getElementById("repoCardsGrid");
+      const borderMap = {
+        core: "border-teal-200 hover:border-teal-500",
+        lucc: "border-sky-200 hover:border-sky-500",
+        thematic: "border-amber-200 hover:border-amber-500"
+      };
+      const badgeBgMap = {
+        core: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        lucc: "bg-sky-50 text-sky-800 border-sky-200",
+        thematic: "bg-amber-50 text-amber-900 border-amber-300"
+      };
+
+      grid.innerHTML = Object.values(REPOS_CONFIG).map(repo => {
+        const cnt = HUB_SCRIPTS.filter(s => s.repo === repo.id).length;
+        const isSelected = state.activeRepo === repo.id;
+        const ringCls = isSelected ? "ring-2 ring-slate-900" : "";
+        const isPublic = repo.visibility === "public";
+
+        const actionBtn = isPublic
+          ? `<a href="${repo.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition">
+               <i data-lucide="github" class="w-3.5 h-3.5"></i>
+               <span>${t.visitRepo}</span>
+             </a>`
+          : `<button type="button" data-action="req-repo3" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-amber-950 bg-amber-200 hover:bg-amber-300 rounded-lg transition">
+               <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+               <span>${t.privateGate}</span>
+             </button>`;
+
+        return `
+          <div class="bg-white border-2 ${borderMap[repo.id]} ${ringCls} rounded-2xl p-5 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeBgMap[repo.id]}">
+                  ${state.lang === "zh" ? repo.zhBadge : repo.enBadge}
+                </span>
+                <span class="code-font text-xs font-bold text-slate-500">${cnt} scripts</span>
+              </div>
+              <h3 class="code-font text-base font-extrabold text-slate-900 mb-1">${repo.name}</h3>
+              <div class="text-xs font-semibold text-slate-700 mb-2">${state.lang === "zh" ? repo.zhTitle : repo.enTitle}</div>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4">${state.lang === "zh" ? repo.zhDesc : repo.enDesc}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button type="button" data-select-repo="${repo.id}" class="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900">
+                <i data-lucide="filter" class="w-3.5 h-3.5"></i>
+                <span>${t.filterThisRepo} (${cnt})</span>
+              </button>
+              ${actionBtn}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderFilterPills() {
+      const repoPills = document.getElementById("repoFilterPills");
+      const modPills = document.getElementById("moduleFilterPills");
+
+      const repoOptions = [
+        { id: "all", zh: `全部仓库 (${HUB_SCRIPTS.length})`, en: `All Repositories (${HUB_SCRIPTS.length})` },
+        { id: "core", zh: "库1 · ArcPy-GeoSpatial-Core", en: "Repo 1 · Core (01-03)" },
+        { id: "lucc", zh: "库2 · GeoSpatial-LUCC-Cloud-Viz", en: "Repo 2 · LUCC & GEE" },
+        { id: "thematic", zh: "库3 · Eco-Econ-Thematic-Pipelines 🔒", en: "Repo 3 · Thematic Pipelines 🔒" }
+      ];
+
+      repoPills.innerHTML = repoOptions.map(opt => {
+        const active = state.activeRepo === opt.id;
+        const cls = active
+          ? "bg-slate-900 text-white border-slate-900"
+          : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50";
+        return `<button type="button" data-repo-pill="${opt.id}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${cls}">${state.lang === "zh" ? opt.zh : opt.en}</button>`;
+      }).join("");
+
+      const visibleMods = Object.entries(MODULES_META).filter(([_, m]) => state.activeRepo === "all" || m.repo === state.activeRepo);
+      const allModActive = state.activeModule === "all";
+      let modHtml = `<button type="button" data-mod-pill="all" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${allModActive ? "bg-teal-700 text-white border-teal-700" : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"}">${state.lang === "zh" ? "全部子模块" : "All Submodules"}</button>`;
+
+      modHtml += visibleMods.map(([modKey, meta]) => {
+        const active = state.activeModule === modKey;
+        const cls = active
+          ? "bg-teal-700 text-white border-teal-700"
+          : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+        return `<button type="button" data-mod-pill="${modKey}" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${cls}">${state.lang === "zh" ? meta.zh : meta.en}</button>`;
+      }).join("");
+
+      modPills.innerHTML = modHtml;
+    }
+
+    function getFilteredScripts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return HUB_SCRIPTS.filter(s => {
+        const repoObj = REPOS_CONFIG[s.repo];
+        if (state.activeRepo !== "all" && s.repo !== state.activeRepo) return false;
+        if (state.activeModule !== "all" && s.folder !== state.activeModule) return false;
+        if (state.accessFilter !== "all" && repoObj.visibility !== state.accessFilter) return false;
+        if (state.arcgisFreeOnly && !s.noArc) return false;
+        if (q) {
+          const hay = `${s.file} ${s.folder} ${s.zh} ${s.en} ${s.zhCase} ${s.enCase} ${s.out} ${s.cfg}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderScriptsGrid() {
+      const t = UI_TEXT[state.lang];
+      const list = getFilteredScripts();
+      const grid = document.getElementById("scriptsGrid");
+      const empty = document.getElementById("emptyState");
+
+      document.getElementById("resultCountText").textContent = state.lang === "zh"
+        ? `当前匹配 ${list.length} / ${HUB_SCRIPTS.length} 个脚本`
+        : `Showing ${list.length} of ${HUB_SCRIPTS.length} scripts`;
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = list.map(s => {
+        const repoObj = REPOS_CONFIG[s.repo];
+        const isPublic = repoObj.visibility === "public";
+        const fileUrl = `${repoObj.url}/blob/main/${s.folder}/${s.file}`;
+
+        const visBadge = isPublic
+          ? `<span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">Public</span>`
+          : `<span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-amber-50 text-amber-800 border border-amber-300">🔒 Private</span>`;
+
+        const envBadge = s.noArc
+          ? `<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-sky-50 text-sky-700 border border-sky-200">${t.noArcBadge}</span>`
+          : `<span class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-slate-100 text-slate-600">${t.arcBadge}</span>`;
+
+        const primaryAction = isPublic
+          ? `<a href="${fileUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition">
+               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+               <span>${t.openGithub}</span>
+             </a>`
+          : `<button type="button" data-req-script="${s.id}" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-amber-950 bg-amber-200 hover:bg-amber-300 rounded-lg transition">
+               <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+               <span>${t.reqAccess}</span>
+             </button>`;
+
+        return `
+          <article class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${visBadge}
+                  ${envBadge}
+                </div>
+                <span class="code-font text-[11px] text-slate-400 truncate max-w-[140px]" title="${s.folder}">${s.folder}</span>
+              </div>
+
+              <h3 class="code-font text-sm font-bold text-slate-900 break-all mb-1">${escapeHtml(s.file)}</h3>
+              <div class="text-xs font-semibold text-teal-800 mb-2">${escapeHtml(state.lang === "zh" ? s.zh : s.en)}</div>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">${escapeHtml(state.lang === "zh" ? s.zhCase : s.enCase)}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="code-font text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded truncate" title="${escapeHtml(s.out)}">${escapeHtml(s.out)}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-open-script="${s.id}" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+                  <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+                  <span>${t.viewConfig}</span>
+                </button>
+                ${primaryAction}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPipelinesSection() {
+      const tabsEl = document.getElementById("pipelineTabs");
+      const boxEl = document.getElementById("pipelineDetailBox");
+
+      tabsEl.innerHTML = PIPELINE_DIAGRAMS.map((p, idx) => {
+        const active = state.activePipelineIdx === idx;
+        const cls = active
+          ? "bg-amber-600 text-white border-amber-600 shadow-sm"
+          : "bg-white text-slate-700 border-slate-300 hover:bg-amber-50";
+        return `<button type="button" data-pipe-idx="${idx}" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${cls}">${state.lang === "zh" ? p.zhTab : p.enTab}</button>`;
+      }).join("");
+
+      const cur = PIPELINE_DIAGRAMS[state.activePipelineIdx];
+      const stepsHtml = cur.steps.map((st, i) => `
+        <div class="bg-white border border-slate-200 rounded-xl p-3.5 relative flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs mb-2">${i + 1}</div>
+            <div class="text-xs sm:text-sm font-bold text-slate-900 mb-1">${state.lang === "zh" ? st.zhT : st.enT}</div>
+            <p class="text-xs text-slate-600 leading-relaxed">${state.lang === "zh" ? st.zhD : st.enD}</p>
+          </div>
+        </div>
+      `).join("");
+
+      boxEl.innerHTML = `
+        <p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed mb-4">${state.lang === "zh" ? cur.zhSummary : cur.enSummary}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          ${stepsHtml}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderStaticLabels();
+      renderRepoCards();
+      renderFilterPills();
+      renderScriptsGrid();
+      renderPipelinesSection();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // ============================================================================
+    // 5. MODALS LOGIC
+    // ============================================================================
+    function openScriptModal(scriptId) {
+      const s = HUB_SCRIPTS.find(x => x.id === scriptId);
+      if (!s) return;
+      state.currentModalScript = s;
+      const t = UI_TEXT[state.lang];
+      const repoObj = REPOS_CONFIG[s.repo];
+      const isPublic = repoObj.visibility === "public";
+      const fileUrl = `${repoObj.url}/blob/main/${s.folder}/${s.file}`;
+
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="px-2 py-0.5 text-xs font-bold rounded bg-slate-200 text-slate-800 code-font">${repoObj.name}/${s.folder}</span>
+        ${isPublic
+          ? `<span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800">Public MIT</span>`
+          : `<span class="px-2 py-0.5 text-xs font-bold rounded bg-amber-100 text-amber-900">🔒 Private Repo</span>`}
+      `;
+      document.getElementById("modalFileName").textContent = s.file;
+      document.getElementById("modalTitle").textContent = state.lang === "zh" ? s.zh : s.en;
+      document.getElementById("lblModalScenario").textContent = t.lblModalScenario;
+      document.getElementById("modalScenario").textContent = state.lang === "zh" ? s.zhCase : s.enCase;
+      document.getElementById("lblModalEnv").textContent = t.lblModalEnv;
+      document.getElementById("modalEnv").textContent = s.noArc
+        ? (state.lang === "zh" ? "纯开源 Python / GEE 云端（无需安装 ArcGIS）" : "Pure Open-Source Python / GEE Cloud (No ArcGIS required)")
+        : (state.lang === "zh" ? "ArcGIS Pro Python (arcgispro-py3, Spatial Analyst)" : "ArcGIS Pro Python (arcgispro-py3, Spatial Analyst)");
+      document.getElementById("lblModalOut").textContent = t.lblModalOut;
+      document.getElementById("modalOut").textContent = s.out;
+      document.getElementById("lblModalConfig").textContent = t.lblModalConfig;
+      document.getElementById("lblCopyBtn").textContent = t.lblCopyBtn;
+      document.getElementById("modalConfigCode").textContent = s.cfg;
+      document.getElementById("lblModalCmd").textContent = t.lblModalCmd;
+
+      const isJs = s.file.endsWith(".js");
+      document.getElementById("modalRunCmd").textContent = isJs
+        ? (state.lang === "zh"
+            ? "// 复制代码粘贴至 https://code.earthengine.google.com/ 点击 Run 运行"
+            : "// Paste into https://code.earthengine.google.com/ and click Run")
+        : `python ${s.folder}/${s.file}`;
+
+      const footer = document.getElementById("modalFooterActions");
+      footer.innerHTML = isPublic
+        ? `<a href="${repoObj.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-teal-700 hover:underline">${repoObj.name} (${state.lang === "zh" ? "仓库主页" : "Repo Home"})</a>
+           <a href="${fileUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition">
+             <i data-lucide="github" class="w-4 h-4"></i>
+             <span>${t.openGithub}</span>
+           </a>`
+        : `<span class="text-xs text-amber-800 font-medium">${state.lang === "zh" ? "🔒 该脚本位于私密专题库，需授权后查看完整源码" : "🔒 Hosted in Private Thematic Repo"}</span>
+           <button type="button" id="btnModalSwitchToAccess" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-amber-950 bg-amber-300 hover:bg-amber-400 rounded-xl transition">
+             <i data-lucide="key-round" class="w-4 h-4"></i>
+             <span>${t.reqAccess}</span>
+           </button>`;
+
+      document.getElementById("scriptModal").classList.remove("hidden");
+      const switchBtn = document.getElementById("btnModalSwitchToAccess");
+      if (switchBtn) {
+        switchBtn.addEventListener("click", () => {
+          document.getElementById("scriptModal").classList.add("hidden");
+          openAccessModal(s);
+        });
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function openAccessModal(scriptObj) {
+      const targetName = scriptObj ? `${scriptObj.folder}/${scriptObj.file}` : "Eco-Econ-Thematic-Pipelines";
+      const zhTpl = `尊敬的霍一韩同学（课题组）：\n您好！我在 GeoSpatial-Toolkit-Hub 门户浏览到专题管线【${targetName}】，希望申请受邀访问权限用于学术交流/论文复现。\n- 姓名与所在单位：\n- 我的 GitHub 账号名：\n- 申请用途简述：`;
+      const enTpl = `Dear Yihan Huo,\nI came across [${targetName}] on your GeoSpatial-Toolkit-Hub and would like to request collaborator/replication access to Eco-Econ-Thematic-Pipelines.\n- Name & Institution:\n- My GitHub Username:\n- Intended Academic Use:`;
+
+      document.getElementById("accModalTitle").textContent = state.lang === "zh"
+        ? "受限访问仓库：Eco-Econ-Thematic-Pipelines"
+        : "Conditional-Access Repository: Eco-Econ-Thematic-Pipelines";
+      document.getElementById("accModalSub").textContent = state.lang === "zh"
+        ? "课题组在研/审稿期私有代码保护与有条件共享通道"
+        : "Private Replication Code Protection & Academic Sharing Gateway";
+      document.getElementById("lblCopyEmailTpl").textContent = state.lang === "zh" ? "一键复制申请模板" : "Copy Request Template";
+      document.getElementById("lblAuthorizedJump").textContent = state.lang === "zh"
+        ? "已是受邀协作者？登录 GitHub 直接进入私有库"
+        : "Already an invited collaborator? Open Private Repo on GitHub";
+      document.getElementById("accessEmailTemplate").textContent = state.lang === "zh" ? zhTpl : enTpl;
+
+      document.getElementById("accessModal").classList.remove("hidden");
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // Builder Wizard Logic (Author's Zero-Code Extension Generator)
+    function buildNewEntryObject() {
+      const repo = document.getElementById("bldRepo").value;
+      const folder = document.getElementById("bldFolder").value.trim() || "01_custom_module";
+      const file = document.getElementById("bldFile").value.trim() || "new_script.py";
+      const zh = document.getElementById("bldZhTitle").value.trim();
+      const en = document.getElementById("bldEnTitle").value.trim();
+      const zhCase = document.getElementById("bldZhCase").value.trim();
+      const out = document.getElementById("bldOut").value.trim() || ".csv";
+      const noArc = document.getElementById("bldNoArc").checked;
+
+      return {
+        id: "custom_" + Date.now().toString().slice(-4),
+        repo,
+        folder,
+        file,
+        noArc,
+        out,
+        zh,
+        en,
+        zhCase,
+        enCase: en,
+        cfg: `# ==================== [USER CONFIGURATION BLOCK] ====================\nINPUT_PATH  = r"./data/input/..."\nOUTPUT_PATH = r"./data/output/..."`
+      };
+    }
+
+    function updateBuilderPreview() {
+      const obj = buildNewEntryObject();
+      document.getElementById("bldJsonPreview").textContent = JSON.stringify(obj, null, 2) + ",";
+    }
+
+    // ============================================================================
+    // 6. EVENT LISTENERS WIRING
+    // ============================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Smooth nav scroll buttons
+      document.getElementById("btnNavRepos").addEventListener("click", () => {
+        document.getElementById("sectionRepos").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("btnNavExplorer").addEventListener("click", () => {
+        document.getElementById("sectionExplorer").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("btnNavPipelines").addEventListener("click", () => {
+        document.getElementById("sectionPipelines").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Language Switch
+      document.getElementById("btnLangToggle").addEventListener("click", () => {
+        state.lang = state.lang === "zh" ? "en" : "zh";
+        renderAll();
+      });
+
+      // Search Input
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderScriptsGrid();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      // Access Tabs
+      document.querySelectorAll(".access-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.accessFilter = btn.getAttribute("data-access");
+          renderAll();
+        });
+      });
+
+      // No-ArcGIS Toggle & Reset
+      document.getElementById("btnToggleNoArcgis").addEventListener("click", () => {
+        state.arcgisFreeOnly = !state.arcgisFreeOnly;
+        renderAll();
+      });
+
+      document.getElementById("btnResetFilters").addEventListener("click", () => {
+        state.activeRepo = "all";
+        state.activeModule = "all";
+        state.accessFilter = "all";
+        state.arcgisFreeOnly = false;
+        state.searchQuery = "";
+        document.getElementById("searchInput").value = "";
+        renderAll();
+      });
+
+      // Delegated Clicks for Dynamic Cards & Pills
+      document.body.addEventListener("click", (e) => {
+        const repoCardBtn = e.target.closest("[data-select-repo]");
+        if (repoCardBtn) {
+          const r = repoCardBtn.getAttribute("data-select-repo");
+          state.activeRepo = (state.activeRepo === r) ? "all" : r;
+          state.activeModule = "all";
+          renderAll();
+          document.getElementById("sectionExplorer").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        const repoPill = e.target.closest("[data-repo-pill]");
+        if (repoPill) {
+          state.activeRepo = repoPill.getAttribute("data-repo-pill");
+          state.activeModule = "all";
+          renderAll();
+          return;
+        }
+
+        const modPill = e.target.closest("[data-mod-pill]");
+        if (modPill) {
+          state.activeModule = modPill.getAttribute("data-mod-pill");
+          renderAll();
+          return;
+        }
+
+        const openScriptBtn = e.target.closest("[data-open-script]");
+        if (openScriptBtn) {
+          openScriptModal(openScriptBtn.getAttribute("data-open-script"));
+          return;
+        }
+
+        const reqScriptBtn = e.target.closest("[data-req-script]");
+        if (reqScriptBtn) {
+          const s = HUB_SCRIPTS.find(x => x.id === reqScriptBtn.getAttribute("data-req-script"));
+          openAccessModal(s);
+          return;
+        }
+
+        const reqRepo3Btn = e.target.closest("[data-action='req-repo3']");
+        if (reqRepo3Btn) {
+          openAccessModal(null);
+          return;
+        }
+
+        const pipeBtn = e.target.closest("[data-pipe-idx]");
+        if (pipeBtn) {
+          state.activePipelineIdx = parseInt(pipeBtn.getAttribute("data-pipe-idx"), 10);
+          renderPipelinesSection();
+          return;
+        }
+      });
+
+      // Direct Access Modal triggers
+      document.getElementById("btnRequestRepo3Top").addEventListener("click", () => openAccessModal(null));
+      document.getElementById("btnFooterPrivate").addEventListener("click", () => openAccessModal(null));
+
+      // Script Modal Close & Copy
+      document.getElementById("btnCloseScriptModal").addEventListener("click", () => {
+        document.getElementById("scriptModal").classList.add("hidden");
+      });
+      document.getElementById("btnCopyConfig").addEventListener("click", () => {
+        if (state.currentModalScript) copyTextSafe(state.currentModalScript.cfg);
+      });
+
+      // Access Modal Close & Copy
+      const closeAcc = () => document.getElementById("accessModal").classList.add("hidden");
+      document.getElementById("btnCloseAccessModal").addEventListener("click", closeAcc);
+      document.getElementById("btnDoneAccessModal").addEventListener("click", closeAcc);
+      document.getElementById("btnCopyAccessEmail").addEventListener("click", () => {
+        copyTextSafe(document.getElementById("accessEmailTemplate").textContent);
+      });
+
+      // Builder Modal Open, Live Update, Copy & Live Inject
+      document.getElementById("btnOpenBuilder").addEventListener("click", () => {
+        updateBuilderPreview();
+        document.getElementById("builderModal").classList.remove("hidden");
+      });
+      const closeBld = () => document.getElementById("builderModal").classList.add("hidden");
+      document.getElementById("btnCloseBuilderModal").addEventListener("click", closeBld);
+      document.getElementById("btnDoneBuilder").addEventListener("click", closeBld);
+
+      ["bldRepo", "bldFolder", "bldFile", "bldZhTitle", "bldEnTitle", "bldZhCase", "bldOut", "bldNoArc"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateBuilderPreview);
+        document.getElementById(id).addEventListener("change", updateBuilderPreview);
+      });
+
+      document.getElementById("btnCopyBuilderJson").addEventListener("click", () => {
+        copyTextSafe(document.getElementById("bldJsonPreview").textContent);
+      });
+
+      document.getElementById("btnLivePreviewAdd").addEventListener("click", () => {
+        const newEntry = buildNewEntryObject();
+        if (!MODULES_META[newEntry.folder]) {
+          MODULES_META[newEntry.folder] = {
+            repo: newEntry.repo,
+            zh: `${newEntry.folder} (新增)`,
+            en: `${newEntry.folder} (New)`
+          };
+        }
+        HUB_SCRIPTS.unshift(newEntry);
+        closeBld();
+        state.activeRepo = newEntry.repo;
+        state.activeModule = "all";
+        renderAll();
+        showToast(state.lang === "zh" ? `已动态添加 ${newEntry.file} 至列表首位！` : `Added ${newEntry.file} to live catalog!`);
+      });
+
+      // Close modals when clicking backdrop
+      ["scriptModal", "accessModal", "builderModal"].forEach(mid => {
+        const el = document.getElementById(mid);
+        el.addEventListener("click", (ev) => {
+          if (ev.target === el) el.classList.add("hidden");
+        });
+      });
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
